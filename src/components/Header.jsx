@@ -15,7 +15,7 @@ const Header = ({ name }) => {
                     <ul>
                         <li>
                             <Link to="/blog">
-                                <h2>blog</h2>
+                                <h2>notes</h2>
                             </Link>
                         </li>
                         <li>

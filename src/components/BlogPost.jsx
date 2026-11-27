@@ -2,21 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useParams, Link, Navigate } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import Header from './Header';
-import ScrollToTop from './ScrollToTop';
-import data from '../myData';
-
-const formatDate = (dateStr) => {
-    const [y, m, d] = dateStr.split('-').map(Number);
-    if (!y || !m || !d) return dateStr;
-    return new Date(y, m - 1, d).toLocaleDateString('en-US', {
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-    });
-};
-
-const pad = (n) => String(n).padStart(2, '0');
+import { noteUrl, NoteMeta } from './NotesLayout';
 
 const BlogPost = () => {
     const { year, month, day, slug } = useParams();
@@ -28,6 +14,9 @@ const BlogPost = () => {
     useEffect(() => {
         let cancelled = false;
         const loadPost = async () => {
+            setLoading(true);
+            setError(null);
+            setRedirect(null);
             try {
                 const publicUrl = process.env.PUBLIC_URL || '';
                 const res = await fetch(`${publicUrl}/blog/blog-manifest.json`);
@@ -45,8 +34,7 @@ const BlogPost = () => {
 
                 // Canonicalize: flat /blog/:slug -> dated URL.
                 if (!year) {
-                    const [y, m, d] = postInfo.date.split('-');
-                    if (!cancelled) setRedirect(`/blog/${y}/${pad(Number(m))}/${pad(Number(d))}/${slug}`);
+                    if (!cancelled) setRedirect(noteUrl(postInfo));
                     return;
                 }
 
@@ -73,58 +61,27 @@ const BlogPost = () => {
         return () => { cancelled = true; };
     }, [slug, year, month, day]);
 
-    if (redirect) {
+    if (!year && redirect) {
         return <Navigate to={redirect} replace />;
     }
 
-    if (loading) {
-        return (
-            <div className="App">
-                <Header name={data.name} />
-                <div className="blog-post-container">
-                    <div className="blog-loading">Loading post...</div>
-                </div>
-                <ScrollToTop />
-            </div>
-        );
-    }
+    if (loading) return <p role="status">Loading note…</p>;
 
     if (error || !post) {
-        return (
-            <div className="App">
-                <Header name={data.name} />
-                <div className="blog-post-container">
-                    <div className="blog-error">
-                        <p>{error || 'Post not found'}</p>
-                        <Link to="/blog" className="blog-back-link">← Back to Blog</Link>
-                    </div>
-                </div>
-                <ScrollToTop />
-            </div>
-        );
+        return <p role="alert">{error || 'Post not found'}. <Link to="/blog">All notes</Link></p>;
     }
 
     return (
-        <div className="App">
-            <Header name={data.name} />
-            <div className="blog-post-container">
-                <Link to="/blog" className="blog-back-link">← Back to Blog</Link>
-                <article className="blog-post">
-                    <header className="blog-post-header">
-                        <h1 className="blog-post-title">{post.title}</h1>
-                        <div className="blog-post-meta">
-                            <span className="blog-post-date">{formatDate(post.date)}</span>
-                        </div>
-                    </header>
-                    <div className="blog-post-content">
-                        <ReactMarkdown remarkPlugins={[remarkGfm]}>
-                            {post.content}
-                        </ReactMarkdown>
-                    </div>
-                </article>
+        <article>
+            <header className="notes-intro">
+                <h1>{post.title}</h1>
+                <NoteMeta post={post} />
+            </header>
+            <div className="notes-prose">
+                <ReactMarkdown remarkPlugins={[remarkGfm]}>{post.content}</ReactMarkdown>
             </div>
-            <ScrollToTop />
-        </div>
+            <footer><Link to="/blog">← All notes</Link></footer>
+        </article>
     );
 };
 
