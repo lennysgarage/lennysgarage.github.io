@@ -13,7 +13,7 @@ const Landing = () => {
             <div className="fullpage">
                 <Header name={data.name}></Header>
                 <Home name={data.landingPageName} paragraph={data.landingPagePara} profileImage={data.landingPageImage}/>
-                <Projects projects={data.projects}/>
+                <Projects featured={data.featuredProjects} projects={data.projects} />
                 <Contact contactEmail={data.contactEmail} contactPara={data.contactPara} socialLinks={data.social}/>
             </div>
                 <ScrollToTop />

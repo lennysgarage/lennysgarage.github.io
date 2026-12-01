@@ -10,6 +10,35 @@ const data = {
   landingPageImage: "assets/landingPageImage.jpg",
 
 
+  featuredProjects: [
+    {
+      title: "Civ5Mapper",
+      short: "Turn a Civilization V save into a political atlas. Explore cities and borders in the sample map, then export a map of your own.",
+      imageSrc: "assets/civ5mapper.webp",
+      imageAlt: "A Civilization V political map with city labels and colored empire borders",
+      git: "https://github.com/lennysgarage/Civ5Mapper",
+      url: "https://civ5mapper.lennysgarage.workers.dev/",
+    },
+    {
+      title: "Liquor Locator",
+      short: "A physical compass that points to the nearest LCBO or bar. You can even measure the distance in hockey rinks.",
+      imageSrc: "assets/liquor-locator.webp",
+      imageAlt: "The compass display and its illuminated direction indicator",
+      git: "https://github.com/lennysgarage/liquor-locator",
+      url: "https://youtu.be/Y6HM_y3fnGg",
+      video: true,
+    },
+    {
+      title: "Usage Tracker",
+      short: "A desk display for my AI coding spend. Swipe through usage by provider, or listen for a chime when GitHub goes down.",
+      imageSrc: "assets/usage-tracker.webp",
+      imageAlt: "A touchscreen showing monthly and daily Vertex AI spend",
+      git: "https://github.com/lennysgarage/usage-tracker",
+      url: "https://youtu.be/BM0U5scQbhk",
+      video: true,
+    },
+  ],
+
   projects: [
     {
       id: 0,
