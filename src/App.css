@@ -147,7 +147,7 @@ a { color: inherit; text-underline-offset: 0.2em; }
   font-size: 1.375rem;
 }
 
-.social_links a:hover { color: #783d47; }
+.social_links a:hover, .social_links a:focus-visible { color: #00b020; }
 
 .ScrollUp {
   position: fixed;
