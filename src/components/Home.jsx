@@ -9,7 +9,7 @@ const Home = ({ name, paragraph, profileImage }) => (
             </h1>
             <p>{paragraph}</p>
         </div>
-        <img src={profileImage} alt={name} width="1240" height="1240" />
+        <img src={profileImage} alt={name} width="1158" height="1158" />
     </section>
 );
 
