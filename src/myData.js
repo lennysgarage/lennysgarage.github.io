@@ -1,5 +1,4 @@
-let data;
-export default data = {
+const data = {
   name: "Jonathan",
 
   contactEmail: "lennysgarage1@gmail.com",
@@ -90,3 +89,5 @@ export default data = {
   ],
 
 };
+
+export default data;
