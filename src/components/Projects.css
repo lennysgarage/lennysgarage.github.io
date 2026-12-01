@@ -1,0 +1,105 @@
+.featured-projects {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  color: #211c24;
+}
+
+.featured-projects article:first-child {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  align-items: center;
+  gap: inherit;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #42323c4d;
+}
+
+.project-preview {
+  position: relative;
+  display: block;
+}
+
+.project-preview img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.73;
+  object-fit: cover;
+  border-radius: 0.875rem;
+}
+
+.featured-projects article:first-child img { aspect-ratio: 1.52; }
+
+.demo-play {
+  position: absolute;
+  bottom: 0.65rem;
+  left: 0.65rem;
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid #ffffff80;
+  border-radius: 50%;
+  background: #201b22db;
+  color: white;
+  font-size: 0.875rem;
+}
+
+.project-description h2 {
+  font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 Montserrat, sans-serif;
+  letter-spacing: -0.035em;
+  margin: 0.75rem 0 0;
+}
+
+.project-description p, .project-archive p {
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 0.5rem 0 0;
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1rem;
+}
+
+.project-links a, .project-archive a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.project-links a:first-child, .project-archive a:first-child { font-weight: 700; }
+
+.project-archive {
+  margin-top: 1.5rem;
+  border-top: 1px solid #42323c4d;
+}
+
+.project-archive summary {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 3;
+  cursor: pointer;
+}
+
+.project-archive ul {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 2rem;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+@media (max-width: 38rem) {
+  .featured-projects, .featured-projects article:first-child, .project-archive ul {
+    grid-template-columns: 1fr;
+  }
+
+  .featured-projects article:first-child { gap: 0; }
+  .project-preview img, .featured-projects article:first-child img { aspect-ratio: 1.85; }
+}
