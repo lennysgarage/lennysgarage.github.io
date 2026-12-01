@@ -18,6 +18,7 @@
  *   title:   "Post Title"        (required)
  *   date:    YYYY-MM-DD          (required)
  *   excerpt: "Short summary"     (optional; auto-derived from body if absent)
+ *   topic:   Project name        (optional)
  *   slug:    custom-slug         (optional; derived from filename if absent)
  */
 const fs = require('fs');
@@ -32,7 +33,7 @@ const RSS_PATH = path.join(OUT_DIR, 'index.xml');
 const SITE_URL = 'https://lennysgarage.github.io';
 const BLOG_BASE = '/blog';
 const AUTHOR = 'Jonathan Marcantonio';
-const FEED_TITLE = 'lennysgarage — Articles';
+const FEED_TITLE = 'Notes by Jonathan Marcantonio';
 const FEED_DESC = 'Thoughts, experiences, and learnings by Jonathan Marcantonio.';
 
 function escapeXml(str) {
@@ -71,18 +72,20 @@ function loadPosts() {
     const { data: fm, content } = matter(raw);
 
     const slug = fm.slug || filename.replace(/\.md$/, '');
-    const dateStr = fm.date;
+    const dateStr = fm.date instanceof Date ? fm.date.toISOString().slice(0, 10) : fm.date;
     const date = dateStr ? new Date(`${dateStr}T00:00:00Z`) : new Date(NaN);
     const title = fm.title || slug;
 
-    const excerpt =
-      fm.excerpt ||
-      stripMarkdown(content).slice(0, 180).trim() + '…';
+    const firstParagraph = content.trim().split(/\r?\n\s*\n/)
+      .find((block) => !block.trimStart().startsWith('#') && stripMarkdown(block));
+    const intro = stripMarkdown(firstParagraph || '');
+    const excerpt = fm.excerpt || (intro.length > 180 ? intro.slice(0, 180).trimEnd() + '…' : intro);
 
     return {
       slug,
       filename: `${slug}.json`,
       date: dateStr,
+      topic: fm.topic,
       title,
       excerpt,
       dateObj: date,
@@ -101,6 +104,7 @@ function writeManifest(posts) {
     date: p.date,
     title: p.title,
     excerpt: p.excerpt,
+    topic: p.topic,
   }));
   fs.writeFileSync(MANIFEST_PATH, JSON.stringify(manifest, null, 2) + '\n');
   console.log(`Wrote ${manifest.length} entries to ${path.relative(process.cwd(), MANIFEST_PATH)}`);
@@ -115,6 +119,7 @@ function writePostJson(posts) {
       title: p.title,
       date: p.date,
       excerpt: p.excerpt,
+      topic: p.topic,
       content: p.content,
     };
     fs.writeFileSync(outPath, JSON.stringify(payload, null, 2) + '\n');

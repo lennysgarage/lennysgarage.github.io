@@ -9,7 +9,7 @@ npm run deploy
 ```
 This runs `npm run build` (which first regenerates the blog manifest + RSS feed via `scripts/build-blog-manifest.js`) and pushes the `build/` folder to the `gh-pages` branch.
 
-## Blog
+## Notes
 
 Blog posts are Markdown files with YAML frontmatter in `content/blog/`. A build
 script reads them and writes generated assets into `public/blog/`:
@@ -28,6 +28,7 @@ To add a post, drop a `content/blog/<slug>.md` file in with this frontmatter:
 ---
 title: "Post Title"
 date: "2026-07-14"
+topic: "Optional topic"
 excerpt: "Optional one-line summary."
 ---
 
@@ -35,7 +36,7 @@ Body in Markdown...
 ```
 
 The `slug` defaults to the filename; set `excerpt` to override the auto-derived
-summary. `npm start` and `npm run build` regenerate the manifest, per-post
+summary from the opening paragraph. `npm start` and `npm run build` regenerate the manifest, per-post
 JSON, and RSS feed automatically (via `prestart` / `prebuild`). Article URLs
 follow `/blog/YYYY/MM/DD/<slug>/`, derived from the `date` field.
 
