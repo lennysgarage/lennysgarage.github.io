@@ -4,8 +4,6 @@ date: "2026-01-18"
 excerpt: "Welcome to my blog! This is my first post where I'll be sharing my thoughts and experiences."
 ---
 
-# Welcome to My Blog
-
 This is my first blog post! I'm excited to start sharing my thoughts, experiences, and learnings here.
 
 ## What to Expect
