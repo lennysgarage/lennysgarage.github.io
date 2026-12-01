@@ -29,7 +29,7 @@ const ScrollToTop = () => {
     return (
         <div>
             {isVisible && (
-                <button class="ScrollUp" onClick={handleClick}>☝️</button>
+                <button className="ScrollUp" type="button" aria-label="Back to top" onClick={handleClick}>↑</button>
             )}
         </div>
     );

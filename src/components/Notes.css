@@ -2,24 +2,12 @@
   --notes-ink: #211b24;
   --notes-muted: #4d394a;
   --notes-line: rgba(52, 35, 52, 0.32);
-  box-sizing: border-box;
-  width: 80vw;
-  min-height: 100vh;
-  padding: 5rem 0 4rem;
-  font-family: "Open Sans", sans-serif;
-}
-
-.notes-page .headerContainer { position: static; width: 100%; }
-
-.notes-page .headerContainer a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.35em;
 }
 
 .notes-content {
-  margin-top: clamp(3rem, 7vw, 6rem);
+  margin-top: clamp(1.75rem, 5vw, 4rem);
   color: var(--notes-ink);
-  font-size: 1.125rem;
+  font-size: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
   line-height: 1.6;
   overflow-wrap: anywhere;
 }
@@ -38,7 +26,7 @@
   padding-bottom: 1.5rem;
 }
 
-.notes-index-heading h1 { font-size: clamp(3rem, 6vw, 5rem); margin: 0; }
+.notes-index-heading h1 { font-size: var(--heading-size); margin: 0; }
 
 .notes-content a {
   color: inherit;
@@ -70,10 +58,10 @@
 .notes-entry .notes-meta { margin: 0.45rem 0 0; }
 
 .notes-article { max-width: 65ch; margin-inline: auto; }
-.notes-intro h1 { margin: 0; font-size: clamp(2.25rem, 4.5vw, 3.75rem); text-wrap: balance; }
+.notes-intro h1 { margin: 0; font-size: var(--heading-size); text-wrap: balance; }
 .notes-intro .notes-meta { margin: 0.75rem 0 1.75rem; }
 
-.notes-prose { font: 1.1875rem/1.65 Georgia, serif; }
+.notes-prose { font: clamp(1.0625rem, 1rem + 0.3vw, 1.1875rem)/1.65 Georgia, serif; }
 .notes-prose h2, .notes-prose h3 { margin: 1.4em 0 0.5em; }
 .notes-prose h2 { font-size: 1.5rem; }
 .notes-prose img { max-width: 100%; height: auto; }
@@ -85,17 +73,8 @@
 .notes-prose th, .notes-prose td { border: 1px solid var(--notes-line); padding: 0.4em 0.7em; }
 .notes-content footer { margin-top: 2rem; border-top: 1px solid var(--notes-line); }
 
-@media (max-width: 50rem) {
-  .notes-page { padding-top: 2rem; }
-}
-
 @media (max-width: 38rem) {
-  .notes-page { width: calc(100vw - 2.5rem); padding-top: 1.25rem; }
-  .notes-page .headerContainer { flex-wrap: wrap; gap: 0 0.8rem; }
-  .notes-page .headerContainer ul { display: flex; gap: 0.65rem; padding: 0; margin: 0; }
-  .notes-page .headerContainer li { padding: 0; }
-  .notes-page .headerContainer a { display: inline-flex; align-items: center; min-height: 44px; }
-  .notes-entry { grid-template-columns: 1fr; padding: 1.25rem 0; }
+  .notes-index-heading { padding-bottom: 0.75rem; }
+  .notes-entry { grid-template-columns: 1fr; padding: 1.125rem 0; }
   .notes-entry .notes-meta { margin: 0; }
-  .notes-content { margin-top: 2.25rem; }
 }
