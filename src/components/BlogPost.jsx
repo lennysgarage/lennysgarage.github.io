@@ -72,7 +72,7 @@ const BlogPost = () => {
     }
 
     return (
-        <article>
+        <article className="notes-article">
             <header className="notes-intro">
                 <h1>{post.title}</h1>
                 <NoteMeta post={post} />

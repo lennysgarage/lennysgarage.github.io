@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, NavLink } from "react-router-dom";
 import { HashLink } from 'react-router-hash-link';
 
 const Header = ({ name }) => {
@@ -14,9 +14,9 @@ const Header = ({ name }) => {
                 <nav>
                     <ul>
                         <li>
-                            <Link to="/blog">
+                            <NavLink to="/blog">
                                 <h2>notes</h2>
-                            </Link>
+                            </NavLink>
                         </li>
                         <li>
                             <Link to="/assets/Jonathan_Marcantonio_Resume.pdf" target="_blank">

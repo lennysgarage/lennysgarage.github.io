@@ -33,18 +33,20 @@ const Blog = () => {
 
     return (
         <>
-            <header className="notes-intro">
-                <h1>Notes</h1>
-                <p className="notes-meta">Jonathan Marcantonio · <a href={`${process.env.PUBLIC_URL || ''}/blog/index.xml`}>RSS</a></p>
+            <header className="notes-index-heading">
+                <h1>Notes.</h1>
+                <a href={`${process.env.PUBLIC_URL || ''}/blog/index.xml`} aria-label="Notes RSS feed">RSS</a>
             </header>
             {loading && <p role="status">Loading notes…</p>}
             {error && <p role="alert">Couldn’t load notes. Please try again.</p>}
             {!loading && !error && posts.length === 0 && <p>No notes yet.</p>}
             {posts.map(post => (
                 <article key={post.slug} className="notes-entry">
-                    <h2><Link to={noteUrl(post)}>{post.title}</Link></h2>
                     <NoteMeta post={post} />
-                    {post.excerpt && <p>{post.excerpt}</p>}
+                    <div>
+                        <h2><Link to={noteUrl(post)}>{post.title}</Link></h2>
+                        {post.excerpt && <p>{post.excerpt}</p>}
+                    </div>
                 </article>
             ))}
         </>

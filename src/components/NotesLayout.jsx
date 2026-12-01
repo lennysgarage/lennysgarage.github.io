@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
-import { Link, Outlet, useLocation } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
+import Header from './Header';
 import data from '../myData';
 import './Notes.css';
 
@@ -29,13 +30,8 @@ export default function NotesLayout() {
 
     return (
         <div className="notes-page">
-            <div className="notes-column">
-                <nav className="notes-nav" aria-label="Site navigation">
-                    <Link to="/">{data.name}.</Link>
-                    <Link to="/blog">Notes</Link>
-                </nav>
-                <main><Outlet /></main>
-            </div>
+            <Header name={data.name} />
+            <main className="notes-content"><Outlet /></main>
         </div>
     );
 }
