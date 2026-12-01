@@ -1,7 +1,7 @@
 .featured-projects {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
   color: #211c24;
 }
 
@@ -45,8 +45,8 @@
   font-size: 0.875rem;
 }
 
-.project-description h2 {
-  font: 700 clamp(1.5rem, 3vw, 2.25rem)/1.1 Montserrat, sans-serif;
+.project-description h3 {
+  font: 700 clamp(1.375rem, 1.125rem + 1.2vw, 2rem)/1.1 Montserrat, sans-serif;
   letter-spacing: -0.035em;
   margin: 0.75rem 0 0;
 }
@@ -75,7 +75,7 @@
 .project-links a:first-child, .project-archive a:first-child { font-weight: 700; }
 
 .project-archive {
-  margin-top: 1.5rem;
+  margin-top: 1.125rem;
   border-top: 1px solid #42323c4d;
 }
 

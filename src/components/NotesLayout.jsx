@@ -29,7 +29,7 @@ export default function NotesLayout() {
     }, [pathname]);
 
     return (
-        <div className="notes-page">
+        <div className="page-shell notes-page">
             <Header name={data.name} />
             <main className="notes-content"><Outlet /></main>
         </div>

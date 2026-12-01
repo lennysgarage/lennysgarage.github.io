@@ -3,7 +3,7 @@ import "./Projects.css";
 
 const Projects = ({ featured, projects }) => (
     <section className="workContainer" id="projects" aria-labelledby="projects-heading">
-        <h1 id="projects-heading">Projects.</h1>
+        <h2 className="section-heading" id="projects-heading">Projects.</h2>
         <div className="featured-projects">
             {featured.map(project => (
                 <article key={project.title}>
@@ -13,7 +13,7 @@ const Projects = ({ featured, projects }) => (
                         {project.video && <span className="demo-play" aria-hidden="true">▶</span>}
                     </a>
                     <div className="project-description">
-                        <h2>{project.title}</h2>
+                        <h3>{project.title}</h3>
                         <p>{project.short}</p>
                         <div className="project-links">
                             <a href={project.url} target="_blank" rel="noreferrer">
