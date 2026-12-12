@@ -1,13 +1,97 @@
-body {
-  margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
-    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
-    sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+@font-face {
+  font-family: 'DM Sans';
+  src: url('fonts/dm-sans.woff2') format('woff2');
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('fonts/geist-mono.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
 }
 
-code {
-  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
-    monospace;
+@font-face {
+  font-family: 'Bricolage';
+  src: url('fonts/bricolage-grotesque.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+* { box-sizing: border-box }
+html {
+  --body: 'DM Sans', system-ui, sans-serif;
+  --mono: 'Geist Mono', monospace;
+  --paper: #fcf9f0;
+  --ink: #262336;
+  --sub: #514f59;
+  --accent: #bd3f22;
+  --orange: #eb522b;
+  --title: 'Bricolage', var(--body);
+  --weight: 730;
+  --line: #27233933;
+
+  --heading-size: clamp(2rem, 1.4rem + 2.6vw, 3.75rem);
+  --radius: 12px;
+  background: var(--paper);
+  color: var(--ink);
+  font: 100%/1.52 var(--body);
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+html.after-hours {
+  --paper: #1e1e28;
+  --ink: #fff0d9;
+  --sub: #d6ccca;
+  --accent: #ffab66;
+  --orange: #ff9359;
+  --line: #fff2d438;
+  color-scheme: dark;
+}
+body, h1, h2, h3, p, figure { margin: 0 }
+h1, h2, h3 { font-family: var(--title); font-weight: var(--weight); line-height: 1.08 }
+a { color: inherit; text-decoration: none; text-underline-offset: .2em }
+a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+img, svg, canvas { display: block; max-width: 100% }
+button { font: inherit; cursor: pointer; color: inherit; background: none; border: 0; padding: 0 }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; border-radius: 3px }
+::selection { background: var(--accent); color: var(--paper) }
+.skip {
+  position: fixed;
+  top: -100px;
+  left: 1rem;
+  padding: .6rem 1rem;
+  background: var(--ink);
+  color: var(--paper);
+  z-index: 3;
+}
+.skip:focus-visible { top: 1rem }
+.icon { display: inline-flex; align-items: center; gap: .42em; vertical-align: middle }
+.icon svg { flex: none; width: 1.18em; height: 1.18em }
+.out::after, .next::after {
+  content: '';
+  flex: none;
+  width: .88em;
+  height: .88em;
+  margin-left: .24em;
+  display: inline-block;
+  vertical-align: -.04em;
+  background: currentColor;
+  mask: url('data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2016%2016%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20stroke-width%3D%221.7%22%3E%3Cpath%20d%3D%22M3%2013%2013%203M3.6%203H13v9.4%22%2F%3E%3C%2Fsvg%3E') center / contain no-repeat;
+  transition: transform .16s ease;
+}
+.next::after { transform: rotate(45deg); margin-left: .5em }
+a.out:hover::after { transform: translate(1px, -1px) }
+.next:hover::after { transform: translateX(3px) rotate(45deg) }
+section[id] { scroll-margin-top: 1.5rem }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; transition: background-color .22s, color .18s }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0s !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
 }

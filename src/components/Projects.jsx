@@ -1,43 +1,54 @@
-import React from "react";
-import "./Projects.css";
+import { allProjects, featuredProjects, social } from '../myData';
+import Details from './Details';
+import './Projects.css';
 
-const Projects = ({ featured, projects }) => (
-    <section className="workContainer" id="projects" aria-labelledby="projects-heading">
-        <h2 className="section-heading" id="projects-heading">Projects.</h2>
-        <div className="featured-projects">
-            {featured.map(project => (
-                <article key={project.title}>
-                    <a className="project-preview" href={project.url} target="_blank" rel="noreferrer"
-                        aria-label={project.video ? `Watch the ${project.title} demo` : `Open ${project.title}`}>
-                        <img src={project.imageSrc} alt={project.imageAlt} loading="lazy" />
-                        {project.video && <span className="demo-play" aria-hidden="true">▶</span>}
-                    </a>
-                    <div className="project-description">
-                        <h3>{project.title}</h3>
-                        <p>{project.short}</p>
-                        <div className="project-links">
-                            <a href={project.url} target="_blank" rel="noreferrer">
-                                {project.video ? "Watch demo" : "Explore the map"}
-                            </a>
-                            <a href={project.git} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>GitHub</a>
-                        </div>
-                    </div>
-                </article>
+export function ProjectLink({ project, className }) {
+    const { title, url, repo, video } = project;
+    return (
+        <a className={className} href={url || `${social.github}/${repo}`} target="_blank" rel="noreferrer"
+            aria-label={video ? `Watch the ${title} video` : title}>
+            <span>{title}</span>
+        </a>
+    );
+}
+
+export function ProjectList({ projects }) {
+    return (
+        <ul>
+            {projects.map(project => (
+                <li key={project.repo}>
+                    <ProjectLink project={project} className="out" />
+                    <p>{project.short}</p>
+                    {project.url && (
+                        <a className="out" href={`${social.github}/${project.repo}`} target="_blank" rel="noreferrer"
+                            aria-label={`Code for ${project.title} on GitHub`}>Code</a>
+                    )}
+                </li>
             ))}
-        </div>
-        <details className="project-archive">
-            <summary>More projects ({projects.length})</summary>
-            <ul>
-                {projects.map(project => (
-                    <li key={project.id}>
-                        <a href={project.url} target="_blank" rel="noreferrer">{project.title}</a>
-                        <p>{project.short}</p>
-                        <a href={project.git} target="_blank" rel="noreferrer" aria-label={`${project.title} on GitHub`}>GitHub</a>
-                    </li>
-                ))}
-            </ul>
-        </details>
-    </section>
-);
+        </ul>
+    );
+}
 
-export default Projects;
+export default function Projects() {
+    return (
+        <section id="projects" aria-labelledby="project-title">
+            <div className="heading">
+                <h2 id="project-title">Side projects</h2>
+                <Details trigger={`All ${allProjects.length} projects`} className="next" label="Project index" title="All projects">
+                    <ProjectList projects={allProjects} />
+                </Details>
+            </div>
+            <div className="picks">
+                {featuredProjects.map(project => (
+                    <article key={project.repo}>
+                        <img src={`/art/${project.icon}.png`} alt="" width="72" height="72" />
+                        <div>
+                            <h3><ProjectLink project={project} className="out" /></h3>
+                            <p>{project.short}</p>
+                        </div>
+                    </article>
+                ))}
+            </div>
+        </section>
+    );
+}

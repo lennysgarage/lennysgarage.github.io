@@ -1,7 +1,5 @@
 import React, { useEffect } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
-import Header from './Header';
-import data from '../myData';
 import './Notes.css';
 
 export function noteUrl(post) {
@@ -28,10 +26,5 @@ export default function NotesLayout() {
         window.scrollTo({ top: 0, behavior: 'instant' });
     }, [pathname]);
 
-    return (
-        <div className="page-shell notes-page">
-            <Header name={data.name} />
-            <main className="notes-content"><Outlet /></main>
-        </div>
-    );
+    return <main id="main" className="notes-content wrap"><Outlet /></main>;
 }

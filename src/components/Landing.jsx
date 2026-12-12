@@ -1,22 +1,20 @@
-import React from 'react';
-import Header from './Header';
 import Home from './Home';
 import Projects from './Projects';
-import Contact from './Contact';
-import data from '../myData';
-import ScrollToTop from './ScrollToTop';
+import { contactEmail, social } from '../myData';
 
-
-const Landing = () => (
-    <div className="page-shell">
-        <Header name={data.name} />
-        <main className="landing-content">
-            <Home name={data.landingPageName} paragraph={data.landingPagePara} profileImage={data.landingPageImage} />
-            <Projects featured={data.featuredProjects} projects={data.projects} />
-            <Contact contactEmail={data.contactEmail} contactPara={data.contactPara} socialLinks={data.social} />
-        </main>
-        <ScrollToTop />
-    </div>
-);
-
-export default Landing;
+export default function Landing() {
+    return (
+        <>
+            <main id="main" className="wrap">
+                <Home />
+                <Projects />
+            </main>
+            <footer id="contact" className="site-footer wrap">
+                <p>Jonathan Marcantonio</p>
+                <a href={`mailto:${contactEmail}`}>Email</a>
+                <a className="out" href={social.letterboxd} target="_blank" rel="noreferrer">Letterboxd</a>
+                <a href="#top">Back to top ↑</a>
+            </footer>
+        </>
+    );
+}
