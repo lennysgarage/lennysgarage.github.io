@@ -31,14 +31,6 @@
   transform: rotate(3deg);
   clip-path: polygon(0 0,100% 0,98% 21%,100% 38%,98% 55%,100% 65%,98% 86%,100% 100%,0 100%,2% 71%,0 53%,2% 38%,0 23%,2% 10%);
 }
-.portrait svg {
-  position: absolute;
-  width: 23%;
-  height: auto;
-  bottom: 2%;
-  right: -6%;
-  transform: rotate(14deg);
-}
 
 /* Positions are relative to the 300 × 219 pixel garage drawing. */
 .scene { position: relative; isolation: isolate; width: 94%; margin: -2% 0 5% 10% }

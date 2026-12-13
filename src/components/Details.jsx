@@ -1,20 +1,20 @@
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import './Details.css';
 
 export default function Details({ trigger, label, title, className, children }) {
     const dialog = useRef(null);
+    const [open, setOpen] = useState(false);
 
-    function open() {
-        dialog.current.showModal();
-        dialog.current.scrollTop = 0;
-    }
+    useEffect(() => {
+        if (open) dialog.current.showModal();
+    }, [open]);
 
     return (
         <>
-            <button className={className} aria-haspopup="dialog" onClick={open}>{trigger}</button>
-            {createPortal(
-                <dialog ref={dialog} className="reader" aria-label={title}
+            <button className={className} aria-haspopup="dialog" onClick={() => setOpen(true)}>{trigger}</button>
+            {open && createPortal(
+                <dialog ref={dialog} className="reader" aria-label={title} onClose={() => setOpen(false)}
                     onClick={event => {
                         if (event.target === event.currentTarget) dialog.current.close();
                     }}>

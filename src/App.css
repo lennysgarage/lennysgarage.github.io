@@ -2,8 +2,8 @@
 .site-header, .brand, nav, .social, .heading, .site-footer { display: flex; align-items: center }
 .site-header, .heading { justify-content: space-between }
 .site-header { padding-top: clamp(1.25rem, 3vw, 2.6rem) }
-.brand { gap: .52em; font: 770 1.34rem/1 var(--title); letter-spacing: -.045em }
-.brand img, .scene img, .picks img { image-rendering: pixelated }
+.brand { min-height: 44px; font: 770 1.34rem/1 var(--title); letter-spacing: -.045em }
+.scene img, .picks img { image-rendering: pixelated }
 nav, .social { column-gap: clamp(1.25rem, 2.4vw, 2.3rem); font-size: 1rem; letter-spacing: -.02em; font-weight: 620 }
 nav > *, .social > *, .heading > button, .site-footer > a {
   min-height: 44px;
@@ -52,10 +52,8 @@ nav > *, .social > *, .heading > button, .site-footer > a {
 @media (max-width: 48rem) {
   .wrap { width: min(88%, 32rem) }
   .brand { font-size: 1.05rem }
-  .brand img { width: 36px; height: 36px }
   nav { column-gap: 1.1rem; font-size: .9rem }
   .switch { margin-left: -.5rem }
-  nav a[href$="#projects"] { display: none }
   .intro { display: flex; flex-direction: column; align-items: stretch; margin-block: 3.35rem 1.95rem; gap: 1.8rem }
   .bio h1 { font-size: clamp(2.7rem, 12.5vw, 4.7rem) }
   .summary { margin: 1.15rem 0 .78rem; max-width: 25em }
@@ -64,9 +62,8 @@ nav > *, .social > *, .heading > button, .site-footer > a {
   .site-footer p { flex-basis: 100% }
 }
 @media (max-width: 28.5rem) {
-  .brand { font-size: 1.02rem; gap: .32rem }
-  .brand img { width: 42px; height: 42px; margin-left: -.2rem }
-  nav { column-gap: .9rem }
+  .brand { font-size: 1.02rem }
+  nav { column-gap: .75rem }
   .intro { margin-top: 2.35rem }
   .social { font-size: .9rem; justify-content: flex-start; column-gap: 1.2rem }
   .summary { font-size: 1.02rem }
@@ -75,15 +72,18 @@ nav > *, .social > *, .heading > button, .site-footer > a {
   .site-header { padding-top: 1.65rem }
   .intro { margin-block: 2.15rem 1.6rem }
 }
+@media (max-width: 25.5rem) {
+  nav .out::after { display: none }
+  .switch { width: 38px; margin-right: -.5rem }
+}
 @media (max-width: 23.75rem) {
   .brand { font-size: .97rem }
-  .brand img { width: 34px; height: 34px }
   nav { font-size: .86rem }
 }
 @media (max-width: 22rem) {
+  .site-header { width: calc(100% - 2rem) }
   .brand { font-size: .9rem }
-  .brand img { width: 29px; height: 34px; object-fit: contain }
-  nav { column-gap: .68rem; font-size: .81rem }
+  nav { column-gap: .55rem; font-size: .81rem }
   .bio h1 { font-size: 12.2vw }
   .social { column-gap: .9rem }
   .social a { gap: .3rem }

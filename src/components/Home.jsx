@@ -10,21 +10,14 @@ function Work() {
         <Details className="work" trigger="Project Kessel" label="Red Hat · Software engineer" title="Project Kessel">
             <div className="essay">
                 <p>
-                    I help build <a href="https://project-kessel.github.io/docs/start-here/understanding-kessel/">Kessel</a>,
+                    I help build <a href="https://github.com/project-kessel">Kessel</a>,
                     an authorization service at Red Hat. We use SpiceDB to answer questions like
                     “Can this user edit this workspace?”
-                </p>
-                <p>
-                    I helped <a href="https://github.com/project-kessel/insights-rbac/pull/1240">sync roles</a>{' '}
-                    and <a href="https://github.com/project-kessel/relations-api/pull/501">prevent stale writes</a> during
-                    Kafka rebalances. I also added <a href="https://github.com/project-kessel/relations-api/pull/352">consistency tokens</a> so
-                    permission checks and <a href="https://github.com/project-kessel/docs/pull/111">workspace listings in five SDKs</a> can
-                    reflect recent access changes.
                 </p>
                 <h3>Red Hat internship · 2022–23</h3>
                 <p>
                     I worked on a Kubernetes controller that combined Argo CD application status across clusters
-                    into <a href="https://github.com/open-cluster-management-io/multicloud-integrations/commit/e8f432319d40d4c626427287ec42a0ccf2228c07">one report</a>.
+                    into one report. I changed it to process 500 resources at a time.
                 </p>
             </div>
         </Details>

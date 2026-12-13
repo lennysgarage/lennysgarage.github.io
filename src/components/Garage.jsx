@@ -38,7 +38,6 @@ export default function Garage() {
                 <div className="crop">
                     <img src="/assets/landingPageImage.jpg" width="1158" height="1158" alt="Jonathan in a yellow cap." />
                 </div>
-                <Heart />
             </div>
             <div className="scene">
                 <img className="day" src="/art/garage.png" width="300" height="219"

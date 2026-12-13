@@ -2,7 +2,7 @@
   "short_name": "lennysgarage",
   "name": "lennysgarage · Jonathan Marcantonio",
   "icons": [
-    { "src": "art/avatar.png", "sizes": "24x24", "type": "image/png" }
+    { "src": "art/garage.png", "sizes": "300x219", "type": "image/png" }
   ],
   "start_url": ".",
   "display": "standalone",

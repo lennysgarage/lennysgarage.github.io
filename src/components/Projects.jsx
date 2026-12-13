@@ -29,14 +29,20 @@ export function ProjectList({ projects }) {
     );
 }
 
+export function ProjectsButton({ children, className }) {
+    return (
+        <Details trigger={children} className={className} label="Project index" title="All projects">
+            <ProjectList projects={allProjects} />
+        </Details>
+    );
+}
+
 export default function Projects() {
     return (
         <section id="projects" aria-labelledby="project-title">
             <div className="heading">
                 <h2 id="project-title">Side projects</h2>
-                <Details trigger={`All ${allProjects.length} projects`} className="next" label="Project index" title="All projects">
-                    <ProjectList projects={allProjects} />
-                </Details>
+                <ProjectsButton className="next">All {allProjects.length} projects</ProjectsButton>
             </div>
             <div className="picks">
                 {featuredProjects.map(project => (
