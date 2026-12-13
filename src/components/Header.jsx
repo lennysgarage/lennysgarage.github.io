@@ -1,19 +1,29 @@
-import React from "react";
-import { Link, NavLink } from "react-router-dom";
-import { HashLink } from "react-router-hash-link";
+import { useEffect, useState } from 'react';
+import { NavLink } from 'react-router-dom';
+import { HashLink } from 'react-router-hash-link';
+import { FiMoon, FiSun } from 'react-icons/fi';
+import { ProjectsButton } from './Projects';
 
-const Header = ({ name }) => (
-    <header className="headerContainer">
-        <Link to="/">{name}.</Link>
-        <nav aria-label="Main navigation">
-            <ul>
-                <li><NavLink to="/blog">notes</NavLink></li>
-                <li><a href="/assets/Jonathan_Marcantonio_Resume.pdf" target="_blank" rel="noreferrer">resume</a></li>
-                <li><HashLink smooth to="/#projects">projects</HashLink></li>
-                <li><HashLink smooth to="/#contact">contact</HashLink></li>
-            </ul>
-        </nav>
-    </header>
-);
+export default function Header() {
+    const [night, setNight] = useState(false);
 
-export default Header;
+    useEffect(() => {
+        document.documentElement.classList.toggle('after-hours', night);
+        document.querySelector('meta[name="theme-color"]')?.setAttribute('content', night ? '#1e1e28' : '#fcf9f0');
+    }, [night]);
+
+    return (
+        <header className="site-header wrap" id="top">
+            <a href="#main" className="skip">Skip to content</a>
+            <HashLink className="brand" to="/#top">lennysgarage</HashLink>
+            <nav aria-label="Main">
+                <ProjectsButton>Projects</ProjectsButton>
+                <NavLink to="/blog">Notes</NavLink>
+                <a className="out" href="/assets/Jonathan_Marcantonio_Resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
+                <button className="switch" aria-label="Night mode" aria-pressed={night} onClick={() => setNight(!night)}>
+                    {night ? <FiSun aria-hidden /> : <FiMoon aria-hidden />}
+                </button>
+            </nav>
+        </header>
+    );
+}

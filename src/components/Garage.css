@@ -1,0 +1,113 @@
+/* The photograph and illustration share a column, with their own aspect ratios. */
+.portrait-scene { position: relative; isolation: isolate; display: flow-root }
+.portrait {
+  position: absolute;
+  z-index: 1;
+  width: 30%;
+  padding: 1.25% 1.25% 2.7%;
+  left: -6%;
+  bottom: 9%;
+  transform: rotate(-8deg);
+  background: #fffdf8;
+  box-shadow: 0 1px 2px #27192b38, 0 6px 18px -6px #2c1c2d55;
+}
+.after-hours .portrait { background: #f8eedb; box-shadow: 0 2px 5px #0005, 0 8px 18px -4px #07040a80 }
+.portrait .crop { display: block; overflow: hidden; aspect-ratio: 1 }
+.portrait .crop img {
+  width: 155%;
+  height: auto;
+  max-width: none;
+  margin-left: -27%;
+}
+.portrait::before {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 47%;
+  height: 10%;
+  top: -5%;
+  left: 17%;
+  background: repeating-linear-gradient(90deg, #fff1 0 1px, transparent 1px 3px), #f8cb76cb;
+  transform: rotate(3deg);
+  clip-path: polygon(0 0,100% 0,98% 21%,100% 38%,98% 55%,100% 65%,98% 86%,100% 100%,0 100%,2% 71%,0 53%,2% 38%,0 23%,2% 10%);
+}
+
+/* Positions are relative to the 300 × 219 pixel garage drawing. */
+.scene { position: relative; isolation: isolate; width: 94%; margin: -2% 0 5% 10% }
+
+.scene img { width: 100%; height: auto }
+.night { position: absolute; top: 0; opacity: 0 }
+.after-hours .day { opacity: 0 }
+.after-hours .night { opacity: 1 }
+.hotspot {
+  position: absolute;
+  border-radius: .4rem;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+}
+.hotspot.map { left: 31%; top: 47%; width: 15%; height: 15% }
+.hotspot.compass { left: 50%; bottom: 37%; width: 11%; height: 12% }
+.hotspot.display { left: 47%; top: 63%; width: 10%; height: 10% }
+.hotspot span {
+  position: absolute;
+  pointer-events: none;
+  top: auto;
+  bottom: 100%;
+  color: var(--paper);
+  background: var(--ink);
+  padding: .4em .7em;
+  border: 1px solid var(--paper);
+  box-shadow: 2px 2px var(--ink);
+  white-space: nowrap;
+  font: 560 .8rem/1.25 var(--mono);
+  opacity: 0;
+  transform: translateY(.4rem);
+  transition: .15s;
+}
+.hotspot:is(:hover, :focus-visible) { z-index: 1 }
+.hotspot:is(:hover, :focus-visible) span { opacity: 1; transform: translateY(-.35rem) }
+@media (hover: hover) {
+  .scene:hover .hotspot:not(:hover)::before {
+    content: "";
+    width: 9px;
+    height: 9px;
+    border: 2px solid var(--ink);
+    outline: 2px solid var(--paper);
+    background: var(--orange);
+    box-shadow: 2px 2px 0 2px #27233980;
+  }
+}
+
+.cat {
+  position: absolute;
+  left: 26%;
+  top: 75%;
+  width: 13%;
+  min-width: 32px;
+  height: 11%;
+  min-height: 26px;
+  cursor: pointer;
+}
+.cat svg {
+  position: absolute;
+  bottom: 92%;
+  left: 49%;
+  width: 42%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s, transform .26s cubic-bezier(.2,.8,.2,1.35);
+}
+.cat.purr svg { opacity: 1; transform: translateY(-32%) scale(1.12) }
+@media (prefers-reduced-motion: no-preference) {
+  .scene img { transition: opacity .24s }
+}
+@media (min-width: 48.01rem) and (max-width: 69rem) {
+  .portrait { width: 28%; left: 0 }
+}
+@media (max-width: 48rem) {
+  .portrait-scene { width: 100% }
+  .scene { width: 91%; margin: 0 0 7% 10% }
+  .portrait { width: 31%; left: 0; bottom: 3% }
+}
