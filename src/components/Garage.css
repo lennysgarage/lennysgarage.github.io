@@ -14,10 +14,10 @@
 .after-hours .portrait { background: #f8eedb; box-shadow: 0 2px 5px #0005, 0 8px 18px -4px #07040a80 }
 .portrait .crop { display: block; overflow: hidden; aspect-ratio: 1 }
 .portrait .crop img {
-  width: 155%;
-  height: auto;
-  max-width: none;
-  margin-left: -27%;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 75%;
 }
 .portrait::before {
   content: '';
