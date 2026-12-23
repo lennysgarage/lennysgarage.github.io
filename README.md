@@ -1,19 +1,45 @@
-# My Portfolio Website
+# lennysgarage
 
-## https://lennysgarage.github.io/
-![chrome_9TSprArGpl](https://user-images.githubusercontent.com/17188326/169947015-92d3f7ad-bf49-4643-9f5b-51cfe26b5712.png)
+My personal website: **[lennysgarage.com](https://www.lennysgarage.com/)**
 
-## To Deploy
+<a href="https://www.lennysgarage.com/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset=".github/screenshots/home-night.png">
+    <img src=".github/screenshots/home-desktop.png" alt="The lennysgarage homepage, with a photo of Jonathan beside a pixel art garage and three side projects below.">
+  </picture>
+</a>
+
+It's a React app built with Create React App. The homepage has a pixel garage that changes
+with the seasons, and [Notes](https://www.lennysgarage.com/blog) is a small blog written in Markdown.
+
+## Run it locally
+
+You need Node 18 or later.
+
 ```bash
-npm run deploy
+npm install
+npm start       # http://localhost:3000
+npm test
+npm run build   # writes the site to build/
 ```
-This runs `npm run build` (which first regenerates the blog manifest + RSS feed via `scripts/build-blog-manifest.js`) and pushes the `build/` folder to the `gh-pages` branch.
+
+## Deploy
+
+Merging to `main` deploys [lennysgarage.com](https://www.lennysgarage.com/) through
+Cloudflare Pages. Pull requests get a preview link in a comment.
+
+`npm run deploy` is separate. It publishes `build/` to the `gh-pages` branch, which only
+updates the older copy at lennysgarage.github.io.
 
 ## The garage
 
+| Winter | Spring | Summer | Fall |
+|---|---|---|---|
+| ![The garage under deep snow, with a snowman](public/art/seasons/february.png) | ![The garage beside a cherry tree in bloom](public/art/seasons/blossom.png) | ![The garage with sunflowers in the garden](public/art/seasons/august.png) | ![The garage with red and gold trees and pumpkins](public/art/seasons/october.png) |
+
 The homepage garage follows the calendar in Toronto. `src/utils/garageSeason.js`
 lists each scene with the date it starts on. To preview any day, add it to the URL as
-`?garage=MM-DD`, for example `/?garage=02-14`.
+`?garage=MM-DD`, for example [`/?garage=02-14`](https://www.lennysgarage.com/?garage=02-14).
 
 June is the original drawing, `public/art/garage.png` with `garage-night.png` for dark
 mode. The other scenes in `public/art/seasons/` are painted from those two files by a
@@ -25,18 +51,7 @@ python3 scripts/build-garage-seasons.py   # needs Pillow and numpy
 
 ## Notes
 
-Blog posts are Markdown files with YAML frontmatter in `content/blog/`. A build
-script reads them and writes generated assets into `public/blog/`:
-
-- `public/blog/blog-manifest.json` — list of posts consumed by the React SPA.
-- `public/blog/<slug>.json` — per-post title/date/excerpt/body, fetched on demand.
-- `public/blog/index.xml` — an RSS 2.0 feed.
-
-> Source markdown lives in `content/blog/` (not `public/`) because GitHub Pages
-> does not serve raw `.md` files. The build script converts each post to JSON so
-> the SPA never fetches `.md` at runtime.
-
-To add a post, drop a `content/blog/<slug>.md` file in with this frontmatter:
+To add a post, create `content/blog/<slug>.md`:
 
 ```markdown
 ---
@@ -49,23 +64,23 @@ excerpt: "Optional one-line summary."
 Body in Markdown...
 ```
 
-The `slug` defaults to the filename; set `excerpt` to override the auto-derived
-summary from the opening paragraph. `npm start` and `npm run build` regenerate the manifest, per-post
-JSON, and RSS feed automatically (via `prestart` / `prebuild`). Article URLs
-follow `/blog/YYYY/MM/DD/<slug>/`, derived from the `date` field.
+The post appears at `/blog/YYYY/MM/DD/<slug>`, using the date above. The slug is the
+filename unless you set `slug`, and the excerpt comes from the opening paragraph unless
+you set `excerpt`.
 
-### Deep-link / 404 handling on GitHub Pages
+`npm start` and `npm run build` first run `scripts/build-blog-manifest.js`, which
+generates these files in `public/blog/`:
 
-This is a Create React App SPA. GitHub Pages serves static files only, so a
-direct request to a deep link like `/blog/2026/01/18/my-first-post/` resolves to
-no file on disk and returns HTTP **404**. To keep deep links working, the repo
-ships `public/404.html` with a redirect shim: it rewrites the requested path into
-a `?p=` query parameter and redirects to `/` (served as `index.html` with HTTP
-**200**). A matching restore script in `public/index.html` then rewrites the
-browser history back to the original path so React Router renders the right
-route.
+- `blog-manifest.json`: the list of posts
+- `<slug>.json`: the content of each post
+- `index.xml`: the RSS feed
 
-Caveat: the *initial* fetch of a deep link still returns 404 to crawlers that
-don't execute the redirect. Full HTTP 200 on every article URL requires a
-static-site generator or a GitHub Actions deploy that pre-renders each route —
-not used in the current SPA setup.
+### Links to individual pages
+
+The site is a single-page app, so there is no file on the server for a path like
+`/blog/2026/01/18/my-first-post`. The server returns `public/404.html`, which redirects to
+the homepage with the path in a `?p=` parameter. A script in `public/index.html` then
+restores the original URL, and React Router shows the right page.
+
+The first response is still a 404, so crawlers that don't run JavaScript won't see posts
+at their own URLs.
