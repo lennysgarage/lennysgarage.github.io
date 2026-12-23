@@ -9,6 +9,20 @@ npm run deploy
 ```
 This runs `npm run build` (which first regenerates the blog manifest + RSS feed via `scripts/build-blog-manifest.js`) and pushes the `build/` folder to the `gh-pages` branch.
 
+## The garage
+
+The homepage garage follows the calendar in Toronto. `src/utils/garageSeason.js`
+lists each scene with the date it starts on. To preview any day, add it to the URL as
+`?garage=MM-DD`, for example `/?garage=02-14`.
+
+June is the original drawing, `public/art/garage.png` with `garage-night.png` for dark
+mode. The other scenes in `public/art/seasons/` are painted from those two files by a
+script. Run it again after changing either drawing:
+
+```bash
+python3 scripts/build-garage-seasons.py   # needs Pillow and numpy
+```
+
 ## Notes
 
 Blog posts are Markdown files with YAML frontmatter in `content/blog/`. A build

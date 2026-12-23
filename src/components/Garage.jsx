@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { featuredProjects } from '../myData';
 import { ProjectLink } from './Projects';
+import { garageScene } from '../utils/garageSeason';
 import './Garage.css';
 
 function Heart() {
@@ -32,6 +33,8 @@ function Cat() {
 }
 
 export default function Garage() {
+    const [scene] = useState(garageScene);
+
     return (
         <div className="portrait-scene">
             <div className="portrait">
@@ -40,9 +43,9 @@ export default function Garage() {
                 </div>
             </div>
             <div className="scene">
-                <img className="day" src="/art/garage.png" width="300" height="219"
-                    alt="A pixel art garage with a map on the monitor, a desk display, and a compass on the wall. A ginger cat naps in the driveway." />
-                <img className="night" src="/art/garage-night.png" width="300" height="219" alt="" />
+                <img className="day" src={scene.day} width="300" height="219"
+                    alt={`A pixel art garage with a map on the monitor, a desk display, and a compass on the wall. A ginger cat naps in the driveway. ${scene.alt}`} />
+                <img className="night" src={scene.night} width="300" height="219" alt="" />
                 {featuredProjects.map(project => (
                     <ProjectLink key={project.repo} project={project} className={`hotspot ${project.hotspot}`} />
                 ))}
