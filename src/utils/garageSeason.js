@@ -2,6 +2,7 @@
 // Each scene runs from its date until the next one starts. The art comes from
 // scripts/build-garage-seasons.py.
 const SCENES = [
+    ['01-02', 'holidays', 'Snow covers the roof, with a wreath and a string of lights.'],
     ['01-07', 'january', 'Deep snow covers the roof, and a snowman stands by the driveway.'],
     ['02-01', 'february', 'Snow is piled high on the roof, with long icicles and a snowman by the driveway.'],
     ['03-01', 'thaw', 'The snow is melting into puddles, and so is the snowman.'],
@@ -17,6 +18,7 @@ const SCENES = [
     ['11-20', 'flurries', 'The first snow dusts the roof.'],
     ['12-01', 'december', 'There is fresh snow, a wreath, and a string of lights.'],
     ['12-16', 'holidays', 'Snow covers the roof, with a wreath and a string of lights.'],
+    ['12-31', 'new-year', 'Fireworks burst over the snowy roof, a banner says Happy New Year, and the cat wears a party hat.'],
 ];
 
 function torontoDay(date) {
@@ -27,7 +29,7 @@ function torontoDay(date) {
 }
 
 export function sceneOn(day) {
-    // Early January comes before the first entry, so it keeps the holiday scene.
+    // January 1 comes before the first entry, so it keeps the New Year scene.
     const [, name, alt] = SCENES.filter(([start]) => start <= day).pop() ?? SCENES[SCENES.length - 1];
     const path = name === 'summer' ? '/art/garage' : `/art/seasons/${name}`;
     return { name, alt, day: `${path}.png`, night: `${path}-night.png` };
