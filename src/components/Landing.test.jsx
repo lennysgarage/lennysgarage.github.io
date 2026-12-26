@@ -29,13 +29,13 @@ test('the garage and the project cards link to the same live projects and videos
     }
 });
 
-test.each(['Projects', 'All 10 projects'])('%s opens the full project index with source links', name => {
+test.each(['Projects', 'All 11 projects'])('%s opens the full project index with source links', name => {
     render(<MemoryRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}><Header /><Landing /></MemoryRouter>);
     fireEvent.click(screen.getByRole('button', { name }));
     const projects = screen.getByRole('dialog', { name: 'All projects' });
     const rows = within(projects).getAllByRole('listitem');
-    expect(rows).toHaveLength(10);
+    expect(rows).toHaveLength(11);
     const sources = rows.map(row => within(row).getAllByRole('link')
         .find(link => link.href.startsWith('https://github.com/lennysgarage/')).href);
-    expect(new Set(sources).size).toBe(10);
+    expect(new Set(sources).size).toBe(11);
 });
