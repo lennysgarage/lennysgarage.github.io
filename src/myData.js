@@ -76,13 +76,13 @@ export const allProjects = [
         repo: 'DiscordMemories',
     },
     {
-        title: 'PyJaC-IEEE',
-        short: 'Convert between decimal numbers and IEEE 754 floats.',
-        repo: 'PyJaC-IEEE',
-    },
-    {
         title: 'Promptanary',
         short: 'Guess the prompt behind an AI-generated picture.',
         repo: 'pictionary-ai',
+    },
+    {
+        title: 'PyJaC-IEEE',
+        short: 'Convert between decimal numbers and IEEE 754 floats.',
+        repo: 'PyJaC-IEEE',
     },
 ];
