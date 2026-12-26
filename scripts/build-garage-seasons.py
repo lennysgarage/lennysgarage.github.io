@@ -419,14 +419,17 @@ class Scene:
                     c = colours[ch]
                     self.put(x + i, y + j, *(c if isinstance(c, tuple) else (c, None)))
 
+    def no_birds(self):
+        for x, y in self.cells(box(60, 10, 100, 28) & has('475576 657da1 383653') & ~ROOF):
+            self.clear(x, y)
+
     # Decorations --------------------------------------------------------------
 
-    def fairy_lights(self):
-        bulbs = [('ff5a4a', 'ff6d5c'), ('ffd04a', 'ffe27a'), ('4fbf6a', '6fe08a'), ('4a9be0', '6fc0ff')]
+    def fairy_lights(self, bulbs=(('ff5a4a', 'ff6d5c'), ('ffd04a', 'ffe27a'), ('4fbf6a', '6fe08a'), ('4a9be0', '6fc0ff'))):
         line = [(x, 74 - (x - 28) * .345) for x in range(30, 116, 6)] + [(x, 45 + (x - 118) * .735) for x in range(120, 207, 6)]
         for i, (x, y) in enumerate(line):
             y = round(y) + 1
-            day, night = bulbs[i % 4]
+            day, night = bulbs[i % len(bulbs)]
             self.put(x, y - 1, '27243c', '131528')
             for px, py in [(x, y), (x, y + 1), (x + 1, y), (x + 1, y + 1)]:
                 self.put(px, py, day, night)
@@ -450,9 +453,8 @@ class Scene:
     def toque(self, colour=('d63a35', 'c4504a'), dark=('97262f', '8a3a40')):
         self.sprite(TOQUE, 100, 163, {'r': colour, 'd': dark, 'w': ('fdf8ee', 'f4dfc4'), 's': ('d9cfc6', 'c9a58c'), 'k': ('27243c', '131528')})
 
-    def party_hat(self):
-        self.sprite(PARTY_HAT, 100, 161, {'y': ('ffd04a', 'ffe27a'), 'p': ('8a5bd0', '9a78d8'), 'd': ('5f3a9c', '64499c'),
-                                          't': ('3fc1b8', '6fd8cc'), 'k': ('27243c', '131528')})
+    def party_hat(self, cone=('8a5bd0', '9a78d8'), dark=('5f3a9c', '64499c'), stripe=('3fc1b8', '6fd8cc')):
+        self.sprite(PARTY_HAT, 100, 161, {'y': ('ffd04a', 'ffe27a'), 'p': cone, 'd': dark, 't': stripe, 'k': ('27243c', '131528')})
 
     def banner(self, x0, y0):
         """Gold letters on navy, sloping with the boards of the gable."""
@@ -490,6 +492,95 @@ class Scene:
                 for px, py in [(x, y), (x + 1, y)] if tip and n % 2 else [(x, y)]:
                     if 0 <= px < W and 0 <= py < H and sky[py, px]:
                         self.put(px, py, *tones[0 if k < 5 else 3 if tip else 1 if far < .55 else 2])
+
+    # Dark mode only, so the toggle has something to reveal.
+
+    def sky(self):
+        return self.day[..., 3] == 0
+
+    def moon(self, cx, cy, r):
+        d = np.hypot(XX - cx, YY - cy)
+        craters = noise(63, 6, 5)
+        for x, y in self.cells((d < r) & self.sky()):
+            c = 'cfa765' if d[y, x] > r - 1 else 'e6c67e' if craters[y, x] > .62 or x - cx + y - cy > r * .95 else 'fbe6a8'
+            self.night[y, x] = (*rgb(c), 255)
+
+    def night_sprite(self, art, x, y, colours):
+        for j, row in enumerate(art.strip('\n').split('\n')):
+            for i, ch in enumerate(row):
+                if ch in colours and 0 <= x + i < W and 0 <= y + j < H and self.sky()[y + j, x + i]:
+                    self.night[y + j, x + i] = (*rgb(colours[ch]), 255)
+
+    def glow(self, cx, cy, r, colour='ff9a3c'):
+        """Light on the ground around a lantern, in three flat steps."""
+        d = np.hypot(XX - cx, (YY - cy) * 1.7)
+        for edge in (r, r * .7, r * .4):
+            lit = (d < edge) & GROUND
+            self.night[lit, :3] = (self.night[lit, :3] * .84 + np.array(rgb(colour)) * .16).astype(np.uint8)
+
+    # Special days -------------------------------------------------------------
+
+    def cobweb(self, x0, y0, dx, size):
+        """A web in a corner. dx is the way it spreads."""
+        for spoke in (0, 22, 45, 68, 90):
+            for k in range(size):
+                self.put(round(x0 + dx * k * math.cos(math.radians(spoke))), round(y0 + k * math.sin(math.radians(spoke))), 'c9c4d2', '8d88ae')
+        for ring in range(4, size, 4):
+            for a in range(0, 91, 4):
+                r = ring - 1.2 * abs(math.sin(math.radians(a * 4)))
+                self.put(round(x0 + dx * r * math.cos(math.radians(a))), round(y0 + r * math.sin(math.radians(a))), 'c9c4d2', '8d88ae')
+
+    def bunting(self, colours):
+        """Pennants along the eaves."""
+        for side in (1, -1):
+            for n in range(11):
+                x = 117 - 8 * n - 7 if side > 0 else 121 + 8 * n
+                day = colours[n % len(colours)]
+                for i in range(5):
+                    y = round(74 - (x + i - 28) * .345 if side > 0 else 45 + (x + i - 118) * .735) + 2
+                    for j in range(6 - 2 * abs(i - 2)):
+                        self.put(x + i, y + j, *day)
+
+    def heart_garland(self):
+        for n in range(3):                            # three swags across the gable
+            for i in range(31):
+                x = 68 + n * 30 + i
+                y = round(66 + (x - 68) * .222 + 5 * math.sin(math.pi * i / 30))
+                self.put(x, y, 'a4604e', '7a3d4c')
+                if i in (5, 15, 25):
+                    self.sprite(HEART, x - 3, y + 1, HEART_RED if (n * 3 + i // 10) % 2 == 0 else HEART_PINK)
+
+    def heart_in_snow(self, cx, cy, size):
+        """Someone has been up on the roof."""
+        for a in range(0, 360, 2):
+            t = math.radians(a)
+            u = 16 * math.sin(t) ** 3 / 16 * size
+            v = -(13 * math.cos(t) - 5 * math.cos(2 * t) - 2 * math.cos(3 * t) - math.cos(4 * t)) / 16 * size
+            x, y = round(cx + u + v * .45), round(cy + v * .72 - u * .1)
+            for px, py, c in [(x, y, ('f08aa8', 'c77fb4')), (x + 1, y, ('f08aa8', 'c77fb4')), (x, y + 1, ('d9638c', '9a5a9c'))]:
+                self.put(px, py, *c)
+
+    def present(self, x, y, paper, dark, ribbon):
+        self.sprite(PRESENT, x, y, {'p': paper, 'd': dark, 'y': ribbon, 'k': ('27243c', '131528')})
+
+    def christmas_tree(self, cx, top):
+        rng = random.Random(12)
+        baubles = [('e0453a', 'ff7a5c'), ('ffd04a', 'ffe27a'), ('4a9be0', '6fc0ff'), ('f4f0ff', 'fff6e0')]
+        half = [0, 1, 2, 3, 4, 2, 3, 4, 5, 6, 7, 4, 5, 6, 7, 8, 9, 10, 6, 7, 8, 9, 10, 11, 12]
+        for j, w in enumerate(half):
+            foot = j + 1 == len(half) or half[j + 1] < w
+            for i in range(-w, w + 1):
+                if foot and (i + j) % 3 == 0:
+                    continue                          # ragged ends to the branches
+                edge = abs(i) == w or foot
+                c = ('253342', '15172c') if edge else ('2a5551', '234450') if i > w * .3 else ('62a057', '4a7f6a') if i < -w * .35 else ('36765a', '2f5a5a')
+                self.put(cx + i, top + j, *c)
+            if j > 2 and w > 2 and not foot:
+                self.put(cx + rng.randint(1 - w, w - 1), top + j, *rng.choice(baubles))
+        for j in range(4):
+            for i in range(-1, 2):
+                self.put(cx + i, top + len(half) + j, *(('8f3b38', '55304a') if i < 1 else ('5b3a40', '3a2541')))
+        self.sprite('..y..\n.yyy.\nyywyy\n.yyy.\n.y.y.', cx - 2, top - 4, {'y': ('f2b93c', 'ffe27a'), 'w': ('fffbce', 'fffbe6')})
 
 
 def warm_dusk(c):
@@ -694,7 +785,145 @@ PARTY = [('e8453c', 'ff7a6a'), ('f2b93c', 'ffe27a'), ('2fa8a0', '6fe0d0'), ('8a5
 GOLD = [('ffb545', 'fffbe6'), ('f0a030', 'ffe27a'), ('e08a2c', 'f2b04a'), ('d0651f', 'ffd97a')]
 RUBY = [('ff8a5a', 'fff1e0'), ('f0584a', 'ff9a86'), ('dc3f48', 'e85a62'), ('b92a4a', 'ff8a7a')]
 TEAL = [('6fd0c0', 'f0fffb'), ('38b0a8', '8af0e0'), ('2a96a0', '46b4b8'), ('1f7488', '8af0e0')]
+SILVER = [('f0584a', 'ffffff'), ('ee8a80', 'fff1e0'), ('dc6a68', 'c9b8c4'), ('c84a50', 'fff6ea')]
 VIOLET = [('c09af0', 'fbf3ff'), ('9a6fd8', 'cdb0ff'), ('8050c4', '8f6ad8'), ('6238a4', 'd0b4ff')]
+
+HEART = '''
+.cc.cc.
+chccccd
+ccccccd
+.ccccd.
+..ccd..
+...d...
+'''
+HEART_RED = {'c': ('e0453a', 'c8454e'), 'h': ('ffb0a0', 'ff9a86'), 'd': ('a92e38', '7e2c44')}
+HEART_PINK = {'c': ('f58ab0', 'd97a98'), 'h': ('ffe0ea', 'ffc0cc'), 'd': ('c45a88', '96507a')}
+ROSE = '''
+.rRr.
+rRrrd
+rrRrd
+.rdd.
+..g..
+gg...
+..gg.
+..g..
+..g..
+'''
+ROSE_INK = {'r': ('e0353f', 'd8485a'), 'R': ('ff8a80', 'ff8a90'), 'd': ('97262f', '7e2c44'), 'g': ('62a057', '5f9a72')}
+CHOCOLATES = '''
+..kkk...kkk..
+.krrrk.krrrk.
+krhrrrkrrrrdk
+krrrrryrrrrdk
+krrryyyyyrrdk
+.krrrryrrrdk.
+..krryrrydk..
+...krrrrdk...
+....krrdk....
+.....kdk.....
+......k......
+'''
+CHOCOLATES_INK = {'k': ('5a1f33', '2a1430'), 'r': ('d63a4a', 'b8424e'), 'h': ('ffb0a0', 'f49a90'), 'd': ('97262f', '7a2c44'), 'y': ('ffd97a', 'f0b860')}
+WITCH_HAT = '''
+......kkk..
+.....kppk..
+....kppk...
+....kppdk..
+...kpppdk..
+...kooyok..
+.kkkkkkkkk.
+kpppppppddk
+.kkkkkkkkk.
+'''
+WITCH_HAT_INK = {'k': ('3a2560', '3a2c6e'), 'p': ('8a5bd0', '9a78d8'), 'd': ('5f3a9c', '64499c'), 'o': ('ee8434', 'e88a48'), 'y': ('ffd04a', 'ffe27a')}
+BAT = '''
+b.........b
+bb..b.b..bb
+bbbbbbbbbbb
+.bbbbbbbbb.
+.b..bbb..b.
+.....b.....
+'''
+SMALL_BAT = '''
+b..b.b..b
+bbbbbbbbb
+.b.bbb.b.
+....b....
+'''
+SPIDER = '''
+.k..k.k..k.
+k..k...k..k
+k.k.kkk.k.k
+.kkkkkkkkk.
+...kkrkk...
+.kkkrkrkkk.
+k..kkkkk..k
+k.k.kkk.k.k
+..k.....k..
+'''
+GHOST = '''
+...wwww...
+..wwwwwm..
+.wwwwwwwm.
+.wkkwkkwm.
+.wkkwkkwm.
+wwwwwwwwwm
+.wwwkkwwm.
+.wwwkkwwm.
+.wwwwwwwm.
+.wwwwwwwm.
+.wmwwmwwm.
+..m..m..m.
+'''
+SMALL_FLAG = '''
+srrwwwrr
+srrwrwrr
+srrrrrrr
+srrwrwrr
+srrwwwrr
+s.......
+s.......
+s.......
+s.......
+s.......
+'''
+PRESENT = '''
+..yy.yy...
+.y..y..y..
+kkkkykkkkk
+kpppypppdk
+kpppypppdk
+kyyyyyyyyk
+kpppypppdk
+kpppypppdk
+kkkkkkkkkk
+'''
+SLEIGH = '''
+.....rrw..........
+....rrr...........
+....wffw..........
+.bb.fwww..........
+bbbbrwwr..........
+bbbrrrrrrrr.......
+bbrrrrrr.........y
+rrrrrrrr.......rr.
+yrrrrrrrrrrrrrry..
+.yyyyyyyyyyyyyy...
+..m....m....m...m.
+mmmmmmmmmmmmmmmm..
+'''
+REINDEER = '''
+.......h.h..
+........hhh.
+.........nn.
+.........nnR
+w.nnnnnnnn..
+.nnnnnnnn...
+.nnnnnnn....
+.n.n..n.n...
+n..n...n.n..
+'''
+SLEIGH_INK = {'r': 'e0453a', 'w': 'fff6e0', 'f': 'ffc79a', 'b': '8a5a40', 'y': 'e09a35', 'm': '6a3a48', 'h': 'f0d9a8', 'n': 'c08a58', 'R': 'ff5a4a'}
 
 
 # --- The year -----------------------------------------------------------------
@@ -742,14 +971,30 @@ def holidays(s):
     s.toque()
 
 
+def christmas(s):                                     # December 24 and 25
+    holidays(s)
+    s.christmas_tree(166, 163)
+    red, green, blue = (('d63a35', 'c4504a'), ('97262f', '7e2c44')), (('4f9a5c', '3f7466'), ('357060', '2a4f58')), (('4a9be0', '4f7fa8'), ('2b5b86', '35557f'))
+    gold, white = ('ffd04a', 'ffe27a'), ('fdf8ee', 'f4dfc4')
+    s.present(149, 184, *red, gold)
+    s.present(174, 187, *blue, white)
+    s.present(159, 191, *green, gold)
+    s.present(131, 187, *green, white)
+    s.present(119, 183, *red, white)
+    s.no_birds()
+    s.moon(26, 21, 15)
+    s.night_sprite(SLEIGH, 17, 16, SLEIGH_INK)
+    for i in range(3):
+        s.night_sprite(REINDEER, 43 + i * 15, 13 - i * 4, {**SLEIGH_INK, 'R': SLEIGH_INK['R' if i == 2 else 'n']})
+
+
 def new_year(s):                                      # December 31 and January 1
     holiday_snow(s)
     s.banner(98, 57)
     s.confetti(GROUND, 90)
     s.party_hat()
     s.sprite(CHAMPAGNE, 128, 178, CHAMPAGNE_INK)
-    for x, y in s.cells(box(60, 10, 100, 28) & has('475576 657da1 383653') & ~ROOF):
-        s.clear(x, y)                                 # the birds have gone to bed
+    s.no_birds()
     s.firework(44, 22, 21, 22, GOLD, 1)
     s.firework(89, 13, 13, 16, TEAL, 2)
     s.firework(12, 47, 11, 14, VIOLET, 3)
@@ -779,6 +1024,15 @@ def february(s):
     s.icicles(12, 4)
     s.sprite(SNOWMAN, 160, 168, SNOWMAN_INK)
     s.toque(('3f86b8', '4f7fa8'), ('2b5b86', '35557f'))
+
+
+def valentines(s):                                    # February 14
+    february(s)
+    s.heart_garland()
+    s.heart_in_snow(196, 72, 13)
+    s.sprite(ROSE, 173, 173, ROSE_INK)
+    s.sprite(CHOCOLATES, 121, 184, CHOCOLATES_INK)
+    s.toque(('ee6aa0', 'd0709a'), ('b1648f', '8a4a78'))
 
 
 def thaw(s):                                          # early March
@@ -846,6 +1100,22 @@ def july(s):                                          # Canada Day
                 s.put(x, y + 1, 'efa451', 'b8714e')
 
 
+def canada_day(s):                                    # July 1
+    july(s)
+    red, white = ('dc3a38', 'c8454e'), ('fffaf2', 'f0d0b0')
+    s.bunting([red, white])
+    for x, y in [(8, 143), (22, 148), (36, 146), (262, 148), (274, 142)]:
+        s.sprite(SMALL_FLAG, x, y, {'s': ('6e3a3a', '3a2541'), 'r': red, 'w': white})
+    s.party_hat(red, ('97262f', '7e2c44'), white)
+    s.no_birds()
+    s.firework(80, 13, 14, 18, RUBY, 2)
+    s.firework(18, 16, 14, 18, GOLD, 1)
+    s.firework(50, 11, 9, 14, SILVER, 6)
+    s.firework(108, 13, 9, 12, GOLD, 3)
+    s.firework(236, 11, 12, 16, GOLD, 7)
+    s.firework(276, 22, 16, 20, RUBY, 4)
+
+
 def august(s):                                        # sunflowers and tired grass
     s.tidy()
     s.recolour(TREE_L | TREE_R | BUSH_L | BUSH_R, LATE_SUMMER)
@@ -884,6 +1154,39 @@ def october(s):                                       # full colour and pumpkins
     s.sprite(PUMPKIN, 50, 159, PUMPKIN_INK)
 
 
+def halloween(s):                                     # October 30 and 31
+    s.buds(s.bare('l'), ['ee8434', 'd94a3a', 'c95a32'], .22)
+    s.buds(s.bare('r'), ['f2b93c', 'ee8434', 'cf8a35'], .22)
+    s.no_flowers()
+    s.recolour(BUSH_L, OLIVE, RED, mix=noise(20, 8), split=.42)
+    s.recolour(BUSH_R, OLIVE, ORANGE, mix=noise(22, 8), split=.42)
+    s.recolour(GRASS, OLIVE)
+    s.leaves(PAVING | GRASS, 58, LEAF_LITTER)
+    s.no_birds()
+    s.fairy_lights((('ee8434', 'ffb04a'), ('8a5bd0', 'b494ff')))
+    s.sprite(SPIDER, 112, 62, {'k': ('27243c', '131528'), 'r': ('e0453a', 'ff6d5c')})
+    for y in range(47, 63):
+        s.put(117, y, 'a4604e', '7a4a50')
+    s.cobweb(58, 87, 1, 17)
+    s.cobweb(182, 115, -1, 15)
+    s.sprite(GHOST, 226, 112, {'w': ('f4f0ff', 'fff6e0'), 'm': ('c9c4dc', 'e0b890'), 'k': ('383653', '4a2c42')})
+    for x, y in [(168, 192), (150, 197), (56, 169)]:
+        s.glow(x, y, 21)
+    s.sprite(PUMPKIN, 176, 183, PUMPKIN_INK)
+    s.sprite(JACK, 162, 184, PUMPKIN_INK)
+    s.sprite(JACK, 143, 189, PUMPKIN_INK)
+    s.sprite(JACK, 49, 159, PUMPKIN_INK)
+    s.sprite(WITCH_HAT, 99, 162, WITCH_HAT_INK)
+    s.moon(42, 19, 14)
+    bat = {'b': ('4a3a6e', '7a68b0')}
+    s.sprite(BAT, 72, 8, bat)
+    s.sprite(SMALL_BAT, 93, 20, bat)
+    s.sprite(SMALL_BAT, 8, 6, bat)
+    s.sprite(BAT, 236, 6, bat)
+    s.sprite(SMALL_BAT, 262, 17, bat)
+    s.sprite(BAT, 36, 17, {'b': ('4a3a6e', '2a2048')})
+
+
 def november(s):                                      # mostly down, and raked up
     s.buds(s.bare('l'), ['ee8434', 'd94a3a', 'c95a32', 'ffb045'], .3)
     s.buds(s.bare('r'), ['f2b93c', 'ee8434', 'cf8a35', 'ffb045'], .3)
@@ -896,7 +1199,8 @@ def november(s):                                      # mostly down, and raked u
 
 
 SCENES = [january, february, thaw, early_spring, blossom, late_spring, july, august,
-          september, october, november, flurries, december, holidays, new_year]
+          september, october, november, flurries, december, holidays, new_year,
+          valentines, canada_day, halloween, christmas]
 
 
 def save(pixels, path):

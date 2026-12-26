@@ -2,7 +2,6 @@
 // Each scene runs from its date until the next one starts. The art comes from
 // scripts/build-garage-seasons.py.
 const SCENES = [
-    ['01-02', 'holidays', 'Snow covers the roof, with a wreath and a string of lights.'],
     ['01-07', 'january', 'Deep snow covers the roof, and a snowman stands by the driveway.'],
     ['02-01', 'february', 'Snow is piled high on the roof, with long icicles and a snowman by the driveway.'],
     ['03-01', 'thaw', 'The snow is melting into puddles, and so is the snowman.'],
@@ -18,7 +17,15 @@ const SCENES = [
     ['11-20', 'flurries', 'The first snow dusts the roof.'],
     ['12-01', 'december', 'There is fresh snow, a wreath, and a string of lights.'],
     ['12-16', 'holidays', 'Snow covers the roof, with a wreath and a string of lights.'],
-    ['12-31', 'new-year', 'Fireworks burst over the snowy roof, a banner says Happy New Year, and the cat wears a party hat.'],
+];
+
+// These replace the scene above for a day or two.
+const SPECIAL_DAYS = [
+    [['02-14'], 'valentines', 'Paper hearts hang across the front, someone has drawn a heart in the snow on the roof, and a snowman holds a rose.'],
+    [['07-01'], 'canada-day', 'Fireworks burst above the trees, there are Canadian flags and red and white bunting, and the cat wears a party hat.'],
+    [['10-30', '10-31'], 'halloween', 'Bats fly overhead, a ghost peers out of the window, there are jack-o\'-lanterns on the driveway, and the cat wears a witch hat.'],
+    [['12-24', '12-25'], 'christmas', 'Snow covers the roof, and there are presents around a small Christmas tree on the driveway.'],
+    [['12-31', '01-01'], 'new-year', 'Fireworks burst over the snowy roof, a banner says Happy New Year, and the cat wears a party hat.'],
 ];
 
 function torontoDay(date) {
@@ -29,8 +36,9 @@ function torontoDay(date) {
 }
 
 export function sceneOn(day) {
-    // January 1 comes before the first entry, so it keeps the New Year scene.
-    const [, name, alt] = SCENES.filter(([start]) => start <= day).pop() ?? SCENES[SCENES.length - 1];
+    // Early January comes before the first entry, so it keeps the holiday scene.
+    const [, name, alt] = SPECIAL_DAYS.find(([days]) => days.includes(day))
+        ?? SCENES.filter(([start]) => start <= day).pop() ?? SCENES[SCENES.length - 1];
     const path = name === 'summer' ? '/art/garage' : `/art/seasons/${name}`;
     return { name, alt, day: `${path}.png`, night: `${path}-night.png` };
 }

@@ -38,7 +38,8 @@ updates the older copy at lennysgarage.github.io.
 | ![The garage under deep snow, with a snowman](public/art/seasons/february.png) | ![The garage beside a cherry tree in bloom](public/art/seasons/blossom.png) | ![The garage with sunflowers in the garden](public/art/seasons/august.png) | ![The garage with red and gold trees and pumpkins](public/art/seasons/october.png) |
 
 The homepage garage follows the calendar in Toronto. `src/utils/garageSeason.js`
-lists each scene with the date it starts on. To preview any day, add it to the URL as
+lists each scene with the date it starts on, and the special scenes for Valentine's Day,
+Canada Day, Halloween, Christmas and New Year's. To preview any day, add it to the URL as
 `?garage=MM-DD`, for example [`/?garage=02-14`](https://www.lennysgarage.com/?garage=02-14).
 
 June is the original drawing, `public/art/garage.png` with `garage-night.png` for dark
