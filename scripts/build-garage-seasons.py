@@ -450,6 +450,47 @@ class Scene:
     def toque(self, colour=('d63a35', 'c4504a'), dark=('97262f', '8a3a40')):
         self.sprite(TOQUE, 100, 163, {'r': colour, 'd': dark, 'w': ('fdf8ee', 'f4dfc4'), 's': ('d9cfc6', 'c9a58c'), 'k': ('27243c', '131528')})
 
+    def party_hat(self):
+        self.sprite(PARTY_HAT, 100, 161, {'y': ('ffd04a', 'ffe27a'), 'p': ('8a5bd0', '9a78d8'), 'd': ('5f3a9c', '64499c'),
+                                          't': ('3fc1b8', '6fd8cc'), 'k': ('27243c', '131528')})
+
+    def banner(self, x0, y0):
+        """Gold letters on navy, sloping with the boards of the gable."""
+        rows = BANNER.strip('\n').split('\n')
+        wide, tall = len(rows[0]) + 6, len(rows) + 6
+        for i in range(wide):
+            drop = round(i * .222)
+            for j in range(tall):
+                edge = i in (0, wide - 1) or j in (0, tall - 1)
+                ink = 3 <= i < wide - 3 and 3 <= j < tall - 3 and rows[j - 3][i - 3] == '#'
+                self.put(x0 + i, y0 + j + drop, *(('ffd97a', 'ffe9a8') if ink else ('e0a03a', 'd9a04e') if edge else ('2f2b57', '221f45')))
+            self.put(x0 + i, y0 + tall + drop, 'd08a48', 'a8623f')          # its shadow on the boards
+
+    def confetti(self, mask, count):
+        spots = list(self.cells(mask & ~CAT & ~BIKE))
+        for x, y in self.rng.sample(spots, count):
+            self.put(x, y, *self.rng.choice(PARTY))
+            if self.rng.random() < .4 and x + 1 < W and mask[y, x + 1] and not CAT[y, x + 1]:
+                self.put(x + 1, y, *self.rng.choice(PARTY))
+
+    def firework(self, cx, cy, radius, rays, tones, seed=1):
+        """A burst behind the house and trees. Tones run from the core to the tips."""
+        rng = random.Random(seed)
+        sky = (self.day[..., 3] == 0) | (CLOUD & (self.day[..., :3] == DAY[..., :3]).all(axis=2))
+        for n in range(rays):
+            angle = 2 * math.pi * (n + rng.uniform(-.18, .18)) / rays
+            reach = radius * (1 if n % 2 else .72) * rng.uniform(.92, 1.06)
+            for k in range(rng.randint(2, 5), round(reach) + 1):
+                far = k / reach
+                if .5 < far < .86 and k % 3 == 0:                           # the trail breaks up into sparks
+                    continue
+                x = round(cx + k * math.cos(angle))
+                y = round(cy + k * math.sin(angle) + far * far * radius * .13)          # and starts to fall
+                tip = far > .9
+                for px, py in [(x, y), (x + 1, y)] if tip and n % 2 else [(x, y)]:
+                    if 0 <= px < W and 0 <= py < H and sky[py, px]:
+                        self.put(px, py, *tones[0 if k < 5 else 3 if tip else 1 if far < .55 else 2])
+
 
 def warm_dusk(c):
     r, g, b = rgb(c)
@@ -600,6 +641,61 @@ gg.gg
 ..g..
 '''
 
+PARTY_HAT = '''
+....y....
+...yyy...
+....y....
+....p....
+...ppd...
+...ytt...
+..ppppd..
+..tyypd..
+.ppppytd.
+.kkkkkkk.
+'''
+BANNER = '''
+......#.#.###.###.###.#.#.......
+......#.#.#.#.#.#.#.#.#.#.......
+......###.###.###.###..#........
+......#.#.#.#.#...#....#........
+......#.#.#.#.#...#....#........
+................................
+................................
+#..#.###.#...#..#.#.###.###.###.
+##.#.#...#...#..#.#.#...#.#.#.#.
+#.##.##..#.#.#...#..##..###.##..
+#..#.#...##.##...#..#...#.#.#.#.
+#..#.###.#...#...#..###.#.#.#.#.
+'''
+CHAMPAGNE = '''
+.......yy.............
+.......yy.............
+......kyyk............
+......kggk............
+......kghk............
+.....kgghgk...........
+.....kgghgk...........
+..iikgggggkii.........
+.sssssssssssss........
+smwwmmmmmmmmdds.......
+.smwmmmmmmmmdk.k.k.k.k
+.smwmmmmmmmmdk.kbk.kbk
+.smwmmmmmmmmdk.kbk.kbk
+..smwmmmmmmdk..kbk.kbk
+..smwmmmmmmdk...k...k.
+...ksmmmmddk....k...k.
+....kkkkkkk....kkk.kkk
+'''
+CHAMPAGNE_INK = {'y': ('ffcf4a', 'e8b85a'), 'k': ('27243c', '131528'), 'g': ('36765a', '2f5a5a'), 'h': ('94c854', '6fa080'),
+                 'i': ('e4f3fa', 'b9c8ea'), 's': ('8aa0b8', '7a86b4'), 'm': ('b9cbd8', '6a6f9c'), 'w': ('8dadc6', 'c3cdec'),
+                 'd': ('657da1', '454a78'), 'b': ('f2b93c', 'ffd97a')}
+PARTY = [('e8453c', 'ff7a6a'), ('f2b93c', 'ffe27a'), ('2fa8a0', '6fe0d0'), ('8a5bd0', 'b494ff'), ('ee6aa0', 'ff9cc4')]
+# Fireworks, core to tips. Deeper by day, to show up on the cream page.
+GOLD = [('ffb545', 'fffbe6'), ('f0a030', 'ffe27a'), ('e08a2c', 'f2b04a'), ('d0651f', 'ffd97a')]
+RUBY = [('ff8a5a', 'fff1e0'), ('f0584a', 'ff9a86'), ('dc3f48', 'e85a62'), ('b92a4a', 'ff8a7a')]
+TEAL = [('6fd0c0', 'f0fffb'), ('38b0a8', '8af0e0'), ('2a96a0', '46b4b8'), ('1f7488', '8af0e0')]
+VIOLET = [('c09af0', 'fbf3ff'), ('9a6fd8', 'cdb0ff'), ('8050c4', '8f6ad8'), ('6238a4', 'd0b4ff')]
+
 
 # --- The year -----------------------------------------------------------------
 
@@ -629,7 +725,7 @@ def december(s):
     s.wreath(117, 71)
 
 
-def holidays(s):
+def holiday_snow(s):
     bare_trees(s, .9)
     s.recolour(GRASS, DRY)
     s.ground_snow(2.2, path=True)
@@ -638,8 +734,27 @@ def holidays(s):
     s.ledge_snow(2)
     s.icicles(4, 7)
     s.fairy_lights()
+
+
+def holidays(s):
+    holiday_snow(s)
     s.wreath(117, 71)
     s.toque()
+
+
+def new_year(s):                                      # December 31 and January 1
+    holiday_snow(s)
+    s.banner(98, 57)
+    s.confetti(GROUND, 90)
+    s.party_hat()
+    s.sprite(CHAMPAGNE, 128, 178, CHAMPAGNE_INK)
+    for x, y in s.cells(box(60, 10, 100, 28) & has('475576 657da1 383653') & ~ROOF):
+        s.clear(x, y)                                 # the birds have gone to bed
+    s.firework(44, 22, 21, 22, GOLD, 1)
+    s.firework(89, 13, 13, 16, TEAL, 2)
+    s.firework(12, 47, 11, 14, VIOLET, 3)
+    s.firework(249, 15, 15, 18, RUBY, 4)
+    s.firework(284, 27, 13, 16, GOLD, 5)
 
 
 def january(s):
@@ -781,7 +896,7 @@ def november(s):                                      # mostly down, and raked u
 
 
 SCENES = [january, february, thaw, early_spring, blossom, late_spring, july, august,
-          september, october, november, flurries, december, holidays]
+          september, october, november, flurries, december, holidays, new_year]
 
 
 def save(pixels, path):

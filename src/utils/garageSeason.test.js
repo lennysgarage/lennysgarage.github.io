@@ -8,8 +8,8 @@ afterEach(() => {
 });
 
 test.each([
-    ['01-01', 'holidays'], ['01-06', 'holidays'], ['01-07', 'january'], ['02-29', 'february'], ['03-01', 'thaw'],
-    ['06-30', 'summer'], ['07-01', 'july'], ['10-31', 'october'], ['11-30', 'flurries'], ['12-31', 'holidays'],
+    ['01-01', 'new-year'], ['01-02', 'holidays'], ['01-06', 'holidays'], ['01-07', 'january'], ['02-29', 'february'], ['03-01', 'thaw'],
+    ['06-30', 'summer'], ['07-01', 'july'], ['10-31', 'october'], ['11-30', 'flurries'], ['12-30', 'holidays'], ['12-31', 'new-year'],
 ])('%s shows %s', (day, name) => {
     expect(sceneOn(day).name).toBe(name);
 });
