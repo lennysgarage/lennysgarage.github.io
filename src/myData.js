@@ -80,4 +80,9 @@ export const allProjects = [
         short: 'Convert between decimal numbers and IEEE 754 floats.',
         repo: 'PyJaC-IEEE',
     },
+    {
+        title: 'Promptanary',
+        short: 'Guess the prompt behind an AI-generated picture.',
+        repo: 'pictionary-ai',
+    },
 ];
