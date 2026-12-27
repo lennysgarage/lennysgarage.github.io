@@ -63,6 +63,12 @@ export const filmProjects = [
 
 export const allProjects = [
     ...featuredProjects,
+    {
+        title: 'Promptanary',
+        short: 'Guess the prompt behind an AI-generated picture.',
+        repo: 'pictionary-ai',
+        url: 'https://promptanary.lennysgarage.com/',
+    },
     ...filmProjects,
     {
         title: 'WikiLink',
@@ -74,12 +80,6 @@ export const allProjects = [
         title: 'Discord Memories',
         short: 'Find old messages in a Discord server.',
         repo: 'DiscordMemories',
-    },
-    {
-        title: 'Promptanary',
-        short: 'Guess the prompt behind an AI-generated picture.',
-        repo: 'pictionary-ai',
-        url: 'https://promptanary.lennysgarage.com/',
     },
     {
         title: 'PyJaC-IEEE',
