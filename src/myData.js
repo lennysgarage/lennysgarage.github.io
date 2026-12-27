@@ -79,6 +79,7 @@ export const allProjects = [
         title: 'Promptanary',
         short: 'Guess the prompt behind an AI-generated picture.',
         repo: 'pictionary-ai',
+        url: 'https://promptanary.lennysgarage.com/',
     },
     {
         title: 'PyJaC-IEEE',
