@@ -34,9 +34,9 @@ export default function Home() {
                     </div>
                 </div>
                 <div className="social">
-                    <a className="icon" href={`mailto:${contactEmail}`}><FiMail aria-hidden />Email</a>
                     <a className="icon" href={social.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden />GitHub</a>
                     <a className="icon" href={social.linkedin} target="_blank" rel="noreferrer"><FaLinkedin aria-hidden />LinkedIn</a>
+                    <a className="icon" href={`mailto:${contactEmail}`}><FiMail aria-hidden />Email</a>
                 </div>
             </div>
             <Garage />
