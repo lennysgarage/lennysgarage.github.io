@@ -41,6 +41,13 @@
         }
       }(window.location));
     </script>
+    <!-- Set night mode before the first paint so dark-mode visitors don't see a light flash. Header.jsx takes over from here. -->
+    <script>
+      if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+        document.documentElement.classList.add('after-hours');
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#1e1e28');
+      }
+    </script>
     <title>lennysgarage · Jonathan Marcantonio</title>
   </head>
   <body>
