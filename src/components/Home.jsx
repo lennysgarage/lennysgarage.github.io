@@ -14,11 +14,6 @@ function Work() {
                     an authorization service at Red Hat. We use SpiceDB to answer questions like
                     “Can this user edit this workspace?”
                 </p>
-                <h3>Red Hat internship · 2022–23</h3>
-                <p>
-                    I worked on a Kubernetes controller that combined Argo CD application status across clusters
-                    into one report. I changed it to process 500 resources at a time.
-                </p>
             </div>
         </Details>
     );
@@ -39,9 +34,9 @@ export default function Home() {
                     </div>
                 </div>
                 <div className="social">
-                    <a className="icon" href={`mailto:${contactEmail}`}><FiMail aria-hidden />Email</a>
                     <a className="icon" href={social.github} target="_blank" rel="noreferrer"><FaGithub aria-hidden />GitHub</a>
                     <a className="icon" href={social.linkedin} target="_blank" rel="noreferrer"><FaLinkedin aria-hidden />LinkedIn</a>
+                    <a className="icon" href={`mailto:${contactEmail}`}><FiMail aria-hidden />Email</a>
                 </div>
             </div>
             <Garage />
