@@ -14,11 +14,6 @@ function Work() {
                     an authorization service at Red Hat. We use SpiceDB to answer questions like
                     “Can this user edit this workspace?”
                 </p>
-                <h3>Red Hat internship · 2022–23</h3>
-                <p>
-                    I worked on a Kubernetes controller that combined Argo CD application status across clusters
-                    into one report. I changed it to process 500 resources at a time.
-                </p>
             </div>
         </Details>
     );
