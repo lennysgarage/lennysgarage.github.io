@@ -26,6 +26,7 @@
     "prebuild": "npm run build-blog",
     "start": "react-scripts start",
     "build": "react-scripts build",
+    "postbuild": "node scripts/prerender.js",
     "test": "react-scripts test",
     "eject": "react-scripts eject"
   },
@@ -48,6 +49,7 @@
     ]
   },
   "devDependencies": {
+    "esbuild": "^0.28.2",
     "gh-pages": "^6.2.0"
   },
   "engines": {

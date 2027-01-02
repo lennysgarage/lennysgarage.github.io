@@ -4,19 +4,25 @@ import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import { noteUrl, NoteMeta } from './NotesLayout';
 
-const BlogPost = () => {
+const BlogPost = ({ initialPost }) => {
     const { year, month, day, slug } = useParams();
-    const [post, setPost] = useState(null);
-    const [loading, setLoading] = useState(true);
+    const prerendered = initialPost?.slug === slug ? initialPost : null;
+    const [post, setPost] = useState(prerendered);
+    const [loading, setLoading] = useState(!prerendered);
     const [error, setError] = useState(null);
     const [redirect, setRedirect] = useState(null);
 
     useEffect(() => {
         let cancelled = false;
         const loadPost = async () => {
-            setLoading(true);
             setError(null);
             setRedirect(null);
+            if (prerendered && year) {
+                setPost(prerendered);
+                setLoading(false);
+                return;
+            }
+            setLoading(true);
             try {
                 const publicUrl = process.env.PUBLIC_URL || '';
                 const res = await fetch(`${publicUrl}/blog/blog-manifest.json`);
@@ -59,7 +65,7 @@ const BlogPost = () => {
 
         loadPost();
         return () => { cancelled = true; };
-    }, [slug, year, month, day]);
+    }, [slug, year, month, day, prerendered]);
 
     if (!year && redirect) {
         return <Navigate to={redirect} replace />;

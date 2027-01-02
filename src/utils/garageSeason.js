@@ -28,6 +28,8 @@ const SPECIAL_DAYS = [
     [['12-31', '01-01'], 'new-year', 'Fireworks burst over the snowy roof, a banner says Happy New Year, and the cat wears a party hat.'],
 ];
 
+const GARAGE = 'A pixel art garage with a map on the monitor, a desk display, and a compass on the wall. A ginger cat naps in the driveway.';
+
 function torontoDay(date) {
     const parts = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Toronto', month: '2-digit', day: '2-digit' })
         .formatToParts(date);
@@ -40,7 +42,7 @@ export function sceneOn(day) {
     const [, name, alt] = SPECIAL_DAYS.find(([days]) => days.includes(day))
         ?? SCENES.filter(([start]) => start <= day).pop() ?? SCENES[SCENES.length - 1];
     const path = name === 'summer' ? '/art/garage' : `/art/seasons/${name}`;
-    return { name, alt, day: `${path}.png`, night: `${path}-night.png` };
+    return { name, alt: `${GARAGE} ${alt}`, day: `${path}.png`, night: `${path}-night.png` };
 }
 
 // Add ?garage=02-14 to the URL to preview another day.

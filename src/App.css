@@ -13,6 +13,8 @@ nav > *, .social > *, .heading > button, .site-footer > a {
 }
 .switch { width: 44px; margin-right: -.7rem; justify-content: center; border-radius: 50% }
 .switch svg { width: 22px; height: 22px }
+.switch .sun, .after-hours .switch .moon { display: none }
+.after-hours .switch .sun { display: block }
 :is(nav, .social, .site-footer, .heading) :is(a,button):hover { color: var(--accent) }
 .intro {
   display: grid;

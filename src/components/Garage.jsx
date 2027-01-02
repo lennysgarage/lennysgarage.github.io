@@ -39,12 +39,11 @@ export default function Garage() {
         <div className="portrait-scene">
             <div className="portrait">
                 <div className="crop">
-                    <img src="/assets/homepage-portrait.jpg" width="1467" height="2000" alt="Jonathan in a gray cap." />
+                    <img src="/assets/homepage-portrait.webp" width="400" height="545" alt="Jonathan in a gray cap." />
                 </div>
             </div>
             <div className="scene">
-                <img className="day" src={scene.day} width="300" height="219"
-                    alt={`A pixel art garage with a map on the monitor, a desk display, and a compass on the wall. A ginger cat naps in the driveway. ${scene.alt}`} />
+                <img className="day" src={scene.day} width="300" height="219" alt={scene.alt} />
                 <img className="night" src={scene.night} width="300" height="219" alt="" />
                 {featuredProjects.map(project => (
                     <ProjectLink key={project.repo} project={project} className={`hotspot ${project.hotspot}`} />

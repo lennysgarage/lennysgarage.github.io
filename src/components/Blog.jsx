@@ -2,12 +2,16 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { noteUrl, NoteMeta } from './NotesLayout';
 
-const Blog = () => {
-    const [posts, setPosts] = useState([]);
-    const [loading, setLoading] = useState(true);
+const Blog = ({ initialPosts }) => {
+    const [posts, setPosts] = useState(initialPosts ?? []);
+    const [loading, setLoading] = useState(!initialPosts);
     const [error, setError] = useState(null);
 
     useEffect(() => {
+        // Have the note reader ready before someone opens one.
+        import('./BlogPost');
+        if (initialPosts) return;
+
         const loadPosts = async () => {
             try {
                 const publicUrl = process.env.PUBLIC_URL || '';
@@ -29,7 +33,7 @@ const Blog = () => {
         };
 
         loadPosts();
-    }, []);
+    }, [initialPosts]);
 
     return (
         <>

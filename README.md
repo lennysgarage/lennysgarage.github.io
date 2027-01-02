@@ -23,6 +23,10 @@ npm test
 npm run build   # writes the site to build/
 ```
 
+The build also saves the homepage and every note as finished HTML, so they appear before
+React loads. `scripts/prerender.js` does this, and `src/firstPaint.js` sets the garage
+scene and night mode for each visitor.
+
 ## Deploy
 
 Merging to `main` deploys [lennysgarage.com](https://www.lennysgarage.com/) through

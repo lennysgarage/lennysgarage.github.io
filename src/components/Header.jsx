@@ -33,7 +33,8 @@ export default function Header() {
                 <NavLink to="/blog">Notes</NavLink>
                 <a className="out" href="/assets/Jonathan_Marcantonio_Resume.pdf" target="_blank" rel="noreferrer">Résumé</a>
                 <button className="switch" aria-label="Night mode" aria-pressed={night} onClick={() => setChoice(!night)}>
-                    {night ? <FiSun aria-hidden /> : <FiMoon aria-hidden />}
+                    <FiMoon className="moon" aria-hidden />
+                    <FiSun className="sun" aria-hidden />
                 </button>
             </nav>
         </header>
