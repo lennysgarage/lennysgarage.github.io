@@ -1,0 +1,73 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# A new push to a pull request replaces the run already in progress.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      # Lint warnings fail this too, because GitHub sets CI=true.
+      - run: npm run build
+      - uses: actions/upload-artifact@v7
+        with:
+          name: build
+          path: build
+          retention-days: 1
+
+  performance:
+    name: Performance
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@v8
+        with:
+          name: build
+          path: build
+      # The pages to measure and the limits they must meet are in lighthouserc.json.
+      - run: npm install --global @lhci/cli@0.18.0
+      - run: lhci collect
+      - run: lhci assert
+      - name: Save the reports
+        if: ${{ !cancelled() }}
+        run: lhci upload
+      - name: Show the results
+        if: ${{ !cancelled() }}
+        run: |
+          {
+            echo '| Page | Score | First paint | Largest paint | Blocking time | Layout shift | Page size |'
+            echo '|---|---|---|---|---|---|---|'
+            jq -r '.[] | select(.isRepresentativeRun) | .jsonPath' lighthouse-report/manifest.json |
+              while read -r report; do
+                jq -r '"| \(.requestedUrl | sub("^https?://[^/]+"; "")) | \(.categories.performance.score * 100 | round) | \(.audits["first-contentful-paint"].displayValue) | \(.audits["largest-contentful-paint"].displayValue) | \(.audits["total-blocking-time"].displayValue) | \(.audits["cumulative-layout-shift"].displayValue) | \(.audits["total-byte-weight"].numericValue / 1000 | round) kB |"' "$report"
+              done
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lighthouse-report
+          path: lighthouse-report
