@@ -39,7 +39,7 @@ updates the older copy at lennysgarage.github.io.
 
 | Winter | Spring | Summer | Fall |
 |---|---|---|---|
-| ![The garage under deep snow, with a snowman](public/art/seasons/february.png) | ![The garage beside a cherry tree in bloom](public/art/seasons/blossom.png) | ![The garage with sunflowers in the garden](public/art/seasons/august.png) | ![The garage with red and gold trees and pumpkins](public/art/seasons/october.png) |
+| ![The garage under deep snow, with a snowman](public/art/seasons/february.webp) | ![The garage beside a cherry tree in bloom](public/art/seasons/blossom.webp) | ![The garage with sunflowers in the garden](public/art/seasons/august.webp) | ![The garage with red and gold trees and pumpkins](public/art/seasons/october.webp) |
 
 The homepage garage follows the calendar in Toronto. `src/utils/garageSeason.js`
 lists each scene with the date it starts on, and the special scenes for Valentine's Day,
@@ -48,7 +48,7 @@ Canada Day, Halloween, Christmas and New Year's. To preview any day, add it to t
 
 June is the original drawing, `public/art/garage.png` with `garage-night.png` for dark
 mode. The other scenes in `public/art/seasons/` are painted from those two files by a
-script. Run it again after changing either drawing:
+script, which saves them as lossless WebP. Run it again after changing either drawing:
 
 ```bash
 python3 scripts/build-garage-seasons.py   # needs Pillow and numpy

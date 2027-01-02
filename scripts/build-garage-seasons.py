@@ -4,7 +4,8 @@
     python3 scripts/build-garage-seasons.py      (needs Pillow and numpy)
 
 Reads  public/art/garage.png (light mode) and garage-night.png (dark mode).
-Writes public/art/seasons/<name>.png and <name>-night.png.
+Writes public/art/seasons/<name>.webp and <name>-night.webp, and WebP copies of the
+originals for the site to show in June.
 
 The dark original is the light one with its palette swapped, so every pixel
 painted here is a (light, dark) pair and the two files always line up.
@@ -1206,26 +1207,18 @@ SCENES = [january, february, thaw, early_spring, blossom, late_spring, july, aug
 def save(pixels, path):
     pixels = pixels.copy()
     pixels[pixels[..., 3] == 0] = 0
-    im = Image.fromarray(pixels)
-    colours = im.getcolors(256)
-    if colours:                                       # an exact palette, so nothing is quantised
-        table = sorted(c for _, c in colours)
-        index = {c: i for i, c in enumerate(table)}
-        flat = Image.new('P', im.size)
-        flat.putdata([index[tuple(p)] for p in pixels.reshape(-1, 4).tolist()])
-        flat.putpalette([v for c in table for v in c[:3]])
-        flat.save(path, optimize=True, transparency=bytes(c[3] for c in table))
-    else:
-        im.save(path, optimize=True)
+    Image.fromarray(pixels).save(path, lossless=True, quality=100, method=6)
 
 
 if __name__ == '__main__':
     OUT.mkdir(exist_ok=True)
+    save(DAY, ART / 'garage.webp')
+    save(NIGHT, ART / 'garage-night.webp')
     for paint in SCENES:
         scene = Scene()
         paint(scene)
         scene.outline_snow()
         name = paint.__name__.replace('_', '-')
-        save(scene.day, OUT / f'{name}.png')
-        save(scene.night, OUT / f'{name}-night.png')
+        save(scene.day, OUT / f'{name}.webp')
+        save(scene.night, OUT / f'{name}-night.webp')
         print(name)

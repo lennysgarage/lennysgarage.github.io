@@ -42,7 +42,7 @@ export function sceneOn(day) {
     const [, name, alt] = SPECIAL_DAYS.find(([days]) => days.includes(day))
         ?? SCENES.filter(([start]) => start <= day).pop() ?? SCENES[SCENES.length - 1];
     const path = name === 'summer' ? '/art/garage' : `/art/seasons/${name}`;
-    return { name, alt: `${GARAGE} ${alt}`, day: `${path}.png`, night: `${path}-night.png` };
+    return { name, alt: `${GARAGE} ${alt}`, day: `${path}.webp`, night: `${path}-night.webp` };
 }
 
 // Add ?garage=02-14 to the URL to preview another day.
