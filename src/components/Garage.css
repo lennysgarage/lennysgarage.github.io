@@ -61,11 +61,13 @@
   border: 1px solid var(--paper);
   box-shadow: 2px 2px var(--ink);
   white-space: nowrap;
-  font: 560 .8rem/1.25 var(--mono);
+  font: 560 .8rem/1.25 monospace;
   opacity: 0;
   transform: translateY(.4rem);
   transition: .15s;
 }
+/* The label font downloads when someone reaches the garage, not with the page. */
+.scene:is(:hover, :focus-within) .hotspot span { font-family: var(--mono) }
 .hotspot:is(:hover, :focus-visible) { z-index: 1 }
 .hotspot:is(:hover, :focus-visible) span { opacity: 1; transform: translateY(-.35rem) }
 @media (hover: hover) {
