@@ -14,7 +14,7 @@ with the seasons, and [Notes](https://www.lennysgarage.com/blog) is a small blog
 
 ## Run it locally
 
-You need Node 18 or later.
+You need Node 24 or later.
 
 ```bash
 npm install
