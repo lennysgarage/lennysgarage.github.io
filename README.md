@@ -27,6 +27,15 @@ The build also saves the homepage and every note as finished HTML, so they appea
 React loads. `scripts/prerender.js` does this, and `src/firstPaint.js` sets the garage
 scene and night mode for each visitor.
 
+## Checks
+
+Every pull request, and every merge to `main`, runs `.github/workflows/ci.yml`:
+
+- **Test and build** runs the tests and the full build. Lint warnings fail it.
+- **Performance** loads the homepage, the notes list and a note in Lighthouse three times
+  each, and fails if the middle result is over a limit in `lighthouserc.json`. The run's
+  summary page has a table of the results, and the full reports are attached to it.
+
 ## Deploy
 
 Merging to `main` deploys [lennysgarage.com](https://www.lennysgarage.com/) through
